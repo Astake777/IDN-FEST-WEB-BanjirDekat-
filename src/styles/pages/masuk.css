@@ -1,0 +1,526 @@
+/* Masuk dan Daftar: satu kolom di HP, dua kolom di layar lebar dengan panel air navy. */
+.auth {
+  min-height: calc(100dvh - 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auth-kolom {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.auth-judul {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-judul h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.auth-judul p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.btn-google {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #747775;
+  border-radius: var(--r-ctl);
+  background: #fff;
+  color: #1f1f1f;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-google:hover:not(:disabled) {
+  background: #f8f9fa;
+}
+
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.auth-garis {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-3);
+  margin: -4px 0;
+}
+
+.auth-garis::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--line-2);
+}
+
+.auth-garis span {
+  position: relative;
+  padding: 0 12px;
+  background: var(--bg);
+}
+
+.auth-form {
+  display: grid;
+  gap: 20px;
+}
+
+.auth-kolom .field {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-kolom .field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auth-kolom input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.auth-kolom input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+
+/* Browser mewarnai isian hasil autofill; warna ini menjaga teks tetap terbaca. */
+.auth-kolom input:-webkit-autofill,
+.auth-kolom input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
+
+.input-sandi {
+  position: relative;
+}
+
+.input-sandi input {
+  padding-right: 56px;
+}
+
+.sandi-lihat {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.sandi-lihat:focus-visible,
+.btn-google:focus-visible,
+.auth-alt a:focus-visible,
+.auth-lapor:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.auth-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--blue-50);
+  font-size: 15px;
+}
+
+.auth-msg.galat {
+  background: var(--bahaya-bg);
+  color: var(--bahaya);
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.auth-alt {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.auth-alt a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.auth-lapor {
+  width: 100%;
+  min-height: 48px;
+  padding-top: 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-pesan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--blue-50);
+  font-size: 15px;
+}
+
+.auth-panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .auth-kolom {
+    max-width: 520px;
+    justify-self: end;
+    margin: 0;
+    padding: 72px 64px 64px;
+  }
+
+  .auth-panel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 96px 64px;
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .auth-panel .waterline {
+    height: 45%;
+  }
+
+  .auth-panel .waterline path {
+    fill: #174a86;
+  }
+
+  .auth-panel-isi {
+    position: relative;
+    max-width: 400px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .auth-panel-judul {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .auth-panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--on-navy-2);
+  }
+}
+
+/* Dasbor akun */
+.akun {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 24px;
+}
+
+.akun-kepala {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  border-radius: var(--r-panel);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.akun-kepala .muted,
+.akun-bergabung {
+  color: var(--on-navy-2);
+  font-size: 14px;
+}
+
+.akun-kepala .waterline path {
+  fill: #174a86;
+}
+
+.akun-kepala > :not(.waterline) {
+  position: relative;
+  z-index: 1;
+}
+
+.akun-profil {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.akun-avatar {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.akun-nama {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.akun-nama h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.akun-kepala .btn-quiet {
+  background: transparent;
+  color: var(--on-navy);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.akun-edit label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-navy);
+}
+
+.akun-edit-baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.akun-edit-baris input {
+  flex: 1 1 180px;
+  min-height: 44px;
+  background: #fff;
+}
+
+.akun-edit .hint {
+  color: #ffd6d6;
+  margin-top: 8px;
+}
+
+.akun-angka {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.akun-angka > div {
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: #17375f;
+}
+
+.akun-angka dt {
+  font-size: 14px;
+  color: var(--on-navy-2);
+}
+
+.akun-angka dd {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.akun-peta .peta-saya {
+  height: 260px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.akun-peta-muat {
+  height: 260px;
+  border-radius: var(--r-card);
+}
+
+.akun-peta {
+  scroll-margin: 88px;
+}
+
+.akun-isi {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.akun-tabs {
+  display: flex;
+}
+
+.akun-tabs button {
+  flex: 1;
+  min-height: 44px;
+}
+
+.akun-daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.akun-baris {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.akun-pilih {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.akun-foto {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: var(--r-ctl);
+  object-fit: cover;
+}
+
+.akun-teks {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.akun-teks .row-title {
+  overflow-wrap: anywhere;
+}
+
+.akun-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.akun-ajak {
+  width: 100%;
+}
+
+.akun-keluar {
+  justify-self: start;
+}
+
+/* Daftar di kiri, peta ikut terlihat di kanan saat daftarnya digulir. */
+@media (min-width: 960px) {
+  .akun {
+    max-width: 1120px;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    align-items: start;
+  }
+
+  .akun-kepala {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 460px;
+    align-items: center;
+    padding: 32px 32px 56px;
+  }
+
+  .akun-peta {
+    position: sticky;
+    top: 88px;
+    order: 1;
+  }
+
+  .akun-peta .peta-saya {
+    height: 480px;
+  }
+}
+
+@media (max-width: 720px) {
+  .akun-kepala {
+    padding: 20px 16px;
+  }
+}

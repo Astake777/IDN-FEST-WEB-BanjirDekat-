@@ -1,0 +1,156 @@
+/* Tepi atas footer adalah garis air. Gelombangnya naik ke bagian di atasnya,
+   jadi section di atas wajib punya padding bawah lebih besar dari tingginya. */
+.footer {
+  position: relative;
+  padding: 40px 0 0;
+  background: #081a33;
+  color: var(--on-navy-2);
+  font-size: 14px;
+}
+
+.footer .footer-air {
+  top: -33px;
+  bottom: auto;
+  height: 72px; /* lebih pendek dari ini, puncak gelombangnya terpotong */
+  pointer-events: none;
+}
+
+.footer .footer-air path {
+  fill: #081a33;
+}
+
+.footer .footer-air .wave-back {
+  opacity: 0.35;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px 40px;
+}
+
+.footer-brand {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.footer .logo {
+  color: #fff;
+}
+
+.footer-text {
+  max-width: 36ch;
+  margin: 0;
+}
+
+/* Nomor darurat: blok paling menonjol, tapi tenang (tanpa merah menyala). */
+.footer-darurat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-card);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.footer-darurat:hover {
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.footer-darurat-ikon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.footer-darurat-judul {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.footer-darurat-sub {
+  display: block;
+  color: var(--on-navy-2);
+}
+
+.footer-links {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footer-col {
+  display: grid;
+  align-content: start;
+}
+
+.footer-title {
+  margin: 0 0 4px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-navy-2);
+  transition: color var(--fast) var(--ease);
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-col a {
+    min-height: 48px;
+  }
+}

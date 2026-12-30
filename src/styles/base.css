@@ -1,0 +1,346 @@
+/* BanjirDekat
+   Arah: peta warga untuk Kec. Cimanggis. Karakter: tenang, jelas, siaga.
+   Dunia: air sungai, garis permukaan air, papan informasi kelurahan.
+   Motif khas: garis permukaan air (wave) dan pengukur tubuh untuk ketinggian. */
+:root {
+  --ink: #0e1b2e;
+  --ink-2: #3a4a60;
+  --ink-3: #56667b;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-2: #edf1f6;
+  --line: rgba(14, 27, 46, 0.09);
+  --line-2: rgba(14, 27, 46, 0.16);
+
+  --navy: #0b2343;
+  --on-navy: #ffffff;
+  --on-navy-2: #b9c8dc;
+
+  --blue: #1d5fd1;
+  --blue-hover: #174fb0;
+  --blue-50: #e9f0fc;
+
+  --aman: #157a3a;
+  --aman-bg: #e4f3e9;
+  --waspada: #855600;
+  --waspada-bg: #fcf1d2;
+  --siaga: #b0450b;
+  --siaga-bg: #fdeadb;
+  --bahaya: #b31f1f;
+  --bahaya-bg: #fce5e5;
+
+  --warm: #6e2f10;
+  --warm-2: #8a3d14;
+  --warm-bg: #faf6f0;
+  --sun: #b9470e;
+
+  --r-ctl: 10px;
+  --r-card: 16px;
+  --r-panel: 20px;
+
+  --shadow-1: 0 1px 2px rgba(14, 27, 46, 0.06);
+  --shadow-2: 0 16px 40px rgba(14, 27, 46, 0.18);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 150ms;
+  --slow: 240ms;
+
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --container: 1200px;
+  --hl: #8cc8ff;
+  --depth:
+    radial-gradient(900px 520px at 82% -10%, rgba(64, 140, 240, 0.32), transparent 70%),
+    linear-gradient(180deg, #0b2343 0%, #0f3468 100%);
+  --depth-warm:
+    radial-gradient(900px 520px at 82% -10%, rgba(240, 140, 64, 0.28), transparent 70%),
+    linear-gradient(180deg, #5e270c 0%, #7a3511 100%);
+  --shadow-card: 0 1px 2px rgba(14, 27, 46, 0.05), 0 8px 24px rgba(14, 27, 46, 0.06);
+  --shadow-float: 0 18px 44px rgba(6, 18, 38, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 2000;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-radius: var(--r-ctl);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.narrow {
+  max-width: 720px;
+}
+
+.narrow > * + * {
+  margin-top: 16px;
+}
+
+.narrow > .btn {
+  margin-top: 24px;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-aman {
+  color: var(--aman);
+}
+
+.text-waspada {
+  color: var(--waspada);
+}
+
+.text-siaga {
+  color: var(--siaga);
+}
+
+.text-bahaya {
+  color: var(--bahaya);
+}
+
+.text-blue {
+  color: var(--blue);
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.halaman-muat {
+  min-height: 100dvh;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 24px;
+}
+
+/* Gaya khusus per halaman. Token & komponen umum ada di index.css. */
+.label {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.h-section {
+  font-size: clamp(26px, 3.2vw, 36px);
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+
+.section-tint {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.inline-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--ink-3);
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+.split-even {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.split > *,
+.page-body > *,
+.panel {
+  min-width: 0;
+}
+
+.hl {
+  color: var(--hl);
+}
+
+.section-head-center {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-head-center .h-section {
+  max-width: none;
+}
+
+.section-head-center .muted {
+  margin-top: 12px;
+}
+
+.section-foot-center {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split-even {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  /* Hanya kiri dan kanan, supaya jarak atas dan bawah .section dan .page-body tidak ikut terhapus. */
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section-head-center {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

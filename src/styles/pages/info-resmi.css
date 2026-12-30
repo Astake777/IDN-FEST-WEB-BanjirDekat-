@@ -1,0 +1,144 @@
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: var(--r-panel);
+  background: #a41d1d;
+  color: #fff;
+}
+
+.warning-icon {
+  flex: none;
+}
+
+.warning-text {
+  flex: 1;
+}
+
+.warning-meta {
+  margin-bottom: 4px;
+  color: #ffd7d7;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.warning h2 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.news {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  scroll-margin-top: 96px;
+}
+
+.news-src {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.news-src-bmkg {
+  background: #e3f1fb;
+  color: #155e8f;
+}
+
+.news-src-bpbd {
+  background: var(--siaga-bg);
+  color: var(--siaga);
+}
+
+.news-src-pupr {
+  background: var(--aman-bg);
+  color: var(--aman);
+}
+
+.news-src-bnpb {
+  background: var(--blue-50);
+  color: var(--blue-hover);
+}
+
+.news-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  justify-items: start;
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.news-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.news-main h3 {
+  font-size: 18px;
+}
+
+.news-detail {
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+
+.posko-num {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .warning {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .warning .btn {
+    width: 100%;
+  }
+
+  .news-item {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .news-src {
+    align-self: flex-start;
+    width: auto;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+
+  .news-meta {
+    gap: 6px 12px;
+  }
+}

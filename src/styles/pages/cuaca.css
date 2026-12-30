@@ -1,0 +1,428 @@
+.rain-map {
+  position: relative;
+}
+
+.rain-canvas {
+  height: 520px;
+}
+
+.rain-legend {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 500;
+}
+
+.timebar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+/* Kredit OSM tetap terlihat karena bar ini menutupi kredit bawaan Leaflet. */
+/* Sumber peta ditulis di bilah waktu, jadi label bawaan Leaflet tidak perlu tampil lagi. */
+.rain-map .leaflet-control-attribution {
+  display: none;
+}
+
+.timebar-sumber {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.rain-info {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.nearby-tag {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.timebar input[type='range'] {
+  flex: 1;
+  min-height: 44px;
+  accent-color: var(--blue);
+}
+
+.timebar-label {
+  min-width: 76px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tip {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.tip > svg {
+  flex: none;
+  color: var(--blue);
+}
+
+.tip h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.tip .link-btn,
+.tip .hint {
+  margin-top: 4px;
+}
+
+.today {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px;
+  border-radius: var(--r-panel);
+  background: var(--blue);
+  color: #fff;
+}
+
+.today-date {
+  font-size: 15px;
+  color: #dbe7fb;
+}
+
+.today-temp img {
+  margin: -12px 0 -12px -12px;
+}
+
+.today-temp {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0 12px;
+}
+
+.today-temp span {
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.today-desc {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.today-sub {
+  color: #dbe7fb;
+}
+
+.today-facts {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-width: 200px;
+  margin: 0;
+}
+
+.today-facts div {
+  padding: 10px 14px;
+  border-radius: var(--r-card);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.today-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #dbe7fb;
+}
+
+.today-facts dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.today .toolbar-select {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.alert-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+  background: var(--siaga-bg);
+  border-color: #f4c9a6;
+}
+
+.alert-card.is-tenang {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.alert-card h2 {
+  font-size: 20px;
+}
+
+.hours {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.hour {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  flex: 1 0 84px;
+  padding: 14px 8px;
+  border-radius: var(--r-card);
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.hour.is-now {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hour-time {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hour-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 8px;
+  height: 56px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.is-now .hour-bar {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hour-bar span {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+.is-now .hour-bar span {
+  background: #fff;
+}
+
+.hour-suhu {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.hour-ket {
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.is-now .hour-ket {
+  color: #c9d3e0;
+}
+
+.days {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 104px 24px 120px 1fr 84px;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.day:last-child {
+  border-bottom: 0;
+}
+
+.day-name {
+  font-weight: 500;
+}
+
+.day-ket {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.day-range {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.day-range span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--ink-3);
+}
+
+.day-temp {
+  text-align: right;
+  font-weight: 500;
+}
+
+.warm-tips {
+  padding: 32px;
+  border-radius: var(--r-panel);
+  background: var(--warm-2);
+  color: #fff;
+}
+
+.warm-tips h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.warm-tips ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warm-tips li {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.warm-tips h3 {
+  margin: 12px 0 4px;
+  font-size: 16px;
+}
+
+.warm-tips p {
+  color: #f6dccb;
+  font-size: 14px;
+}
+
+@media (max-width: 1080px) {
+  .warm-tips ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .rain-canvas {
+    height: 400px;
+  }
+
+  .timebar-sumber {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .rain-legend {
+    top: 10px;
+    right: 10px;
+  }
+
+  .tips,
+  .warm-tips ul {
+    grid-template-columns: 1fr;
+  }
+
+  .today {
+    padding: 20px;
+  }
+
+  .today > div {
+    width: 100%;
+  }
+
+  .today-facts div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .today-facts dd {
+    font-size: 16px;
+  }
+
+  .today-temp span {
+    font-size: 56px;
+  }
+
+  .today-facts {
+    width: 100%;
+  }
+
+  .day {
+    grid-template-columns: 84px 24px 1fr auto;
+    gap: 10px;
+  }
+
+  .day-temp {
+    white-space: nowrap;
+  }
+
+  .day-range {
+    display: none;
+  }
+
+  .days .day {
+    grid-template-columns: 82px 20px 1fr auto;
+    gap: 8px;
+    font-size: 15px;
+  }
+}

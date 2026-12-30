@@ -1,0 +1,465 @@
+.gauge {
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gauge-md {
+  width: 100%;
+  height: 140px;
+}
+
+.gauge-sm {
+  width: 28px;
+  height: 40px;
+}
+
+.gauge-bg {
+  fill: #eef2f7;
+}
+
+.gauge-body {
+  fill: #8696ab;
+}
+
+.gauge-water {
+  opacity: 0.6;
+}
+
+.gauge-line {
+  stroke-width: 3;
+  transition: opacity 400ms var(--ease) 900ms;
+}
+
+.gauge-water.gauge-aman {
+  fill: #7cc896;
+}
+
+.gauge-water.gauge-waspada {
+  fill: #f2d37a;
+}
+
+.gauge-water.gauge-siaga {
+  fill: #f5a76d;
+}
+
+.gauge-water.gauge-bahaya {
+  fill: #ec8a8a;
+}
+
+.gauge-line.gauge-aman {
+  stroke: #2a9d55;
+}
+
+.gauge-line.gauge-waspada {
+  stroke: #d9a00b;
+}
+
+.gauge-line.gauge-siaga {
+  stroke: #ea6a12;
+}
+
+.gauge-line.gauge-bahaya {
+  stroke: #d62828;
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  background: #e8edf3;
+}
+
+.map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font);
+  background: #e8edf3;
+}
+
+.map .leaflet-tile-pane {
+  filter: saturate(0.3) brightness(1.04);
+}
+
+.pin {
+  background: none;
+  border: 0;
+  position: relative;
+}
+
+/* Peta: penanda jatuh ke tempatnya. */
+.pin svg {
+  width: 30px;
+  height: 40px;
+  filter: drop-shadow(0 2px 2px rgba(14, 27, 46, 0.3));
+  position: relative;
+  animation: jatuh 450ms var(--ease) both;
+}
+
+.pin-aman {
+  color: #16a34a;
+}
+
+.pin-waspada {
+  color: #d9a00b;
+}
+
+.pin-siaga {
+  color: #ea6a12;
+}
+
+.pin-bahaya {
+  color: #d62828;
+}
+
+.pin-ragu {
+  color: #64748b;
+}
+
+.pin .pin-body {
+  fill: currentColor;
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-2);
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  width: 280px !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font: 18px/28px var(--font);
+}
+
+.leaflet-popup-content p {
+  margin: 0;
+}
+
+.popup .photo {
+  height: 120px;
+}
+
+.popup-body {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.popup-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.popup-meta {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.popup-facts {
+  display: grid;
+  margin: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.popup-facts div {
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+
+.popup-facts dt {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.popup-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.popup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.popup-actions .btn {
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.popup-link {
+  display: block;
+  margin-top: 4px;
+  padding: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Tanda keabsahan laporan */
+.cek {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.cek svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.cek-ok {
+  color: var(--aman);
+}
+
+.cek-ragu {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--waspada-bg);
+  color: var(--ink);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-radius: var(--r-ctl);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-1);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.map-picker {
+  height: 240px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+}
+
+.legend-bahaya {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Urutan warna sama dengan gambar bahaya banjir InaRISK. */
+.legend-skala {
+  display: inline-block;
+  width: 56px;
+  height: 8px;
+  margin: 0 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8fc31f, #f7f01e, #ff9b1a, #ff3b1f);
+}
+
+.leaflet-tooltip {
+  border: 0;
+  border-radius: 8px;
+  box-shadow:
+    var(--shadow-1),
+    0 0 0 1px var(--line);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.map-bar,
+.map-sheet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 14px;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.map-bar:hover,
+.map-sheet:hover {
+  background: rgba(255, 255, 255, 0.09);
+  text-decoration: none;
+}
+
+.map-bar-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--on-navy);
+}
+
+.map-bar-text strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.map-bar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-navy-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.map-stage {
+  position: relative;
+}
+
+.map-gauge {
+  position: absolute;
+  z-index: 500;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 196px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(8, 26, 51, 0.88);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  animation: pop 600ms var(--ease) 600ms both;
+}
+
+.map-gauge:hover {
+  text-decoration: none;
+}
+
+.map-sheet .hero-map-photo {
+  flex: none;
+  width: 56px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.map-sheet .hero-map-card-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.map-sheet .hero-map-card-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-sheet .muted {
+  color: var(--on-navy-2);
+  font-size: 14px;
+}
+
+.map-sheet-kicker {
+  color: var(--on-navy-2);
+  font-size: 14px;
+}
+
+.pin-pulse {
+  display: none;
+}
+
+.pin-live .pin-pulse {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ping 1.8s var(--ease) infinite;
+}
+
+/* grafik & batang tumbuh saat bagiannya tampil */
+.gauge-water,
+.month-bar,
+.chart-bar,
+.hour-bar span {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition:
+    transform 900ms var(--ease) 200ms,
+    opacity var(--fast) var(--ease);
+}
+
+@media (max-width: 720px) {
+  .leaflet-popup-content {
+    width: 264px !important;
+  }
+
+  .popup .photo {
+    height: 76px;
+  }
+
+  .popup-body {
+    gap: 8px;
+    padding: 12px 14px 6px;
+  }
+
+  .popup-actions .btn {
+    min-height: 44px;
+  }
+
+  .popup-link {
+    margin-top: 0;
+  }
+
+  .map-gauge,
+  .map-bar-meta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-live .pin-pulse {
+    display: none;
+  }
+}

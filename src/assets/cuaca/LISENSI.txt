@@ -1,0 +1,3 @@
+Ikon cuaca di folder ini: Meteocons (@meteocons/svg 0.1.0)
+Copyright (c) Bas Milius, lisensi MIT
+https://github.com/basmilius/meteocons

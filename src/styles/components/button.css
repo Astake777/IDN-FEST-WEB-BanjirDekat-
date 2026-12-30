@@ -1,0 +1,143 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-ctl);
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-alert {
+  background: #c62525;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(179, 31, 31, 0.28);
+}
+
+.btn-alert:hover {
+  background: #a81d1d;
+}
+
+.btn-quiet {
+  background: var(--surface);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+.btn-quiet:hover {
+  background: var(--surface-2);
+}
+
+.btn-quiet[aria-pressed='true'] {
+  background: var(--blue-50);
+  border-color: var(--blue);
+  color: var(--blue-hover);
+}
+
+.btn-on-dark {
+  background: #fff;
+  color: var(--navy);
+}
+
+.btn-on-dark:hover {
+  background: #e7edf5;
+}
+
+.btn-ghost-dark {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.btn-primary:not(.btn-sm) {
+  box-shadow: 0 8px 20px rgba(29, 95, 209, 0.24);
+}
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+/* Hijau WhatsApp yang digelapkan supaya tulisan putihnya terbaca. */
+.btn-wa {
+  background: #0b7a4b;
+  color: #fff;
+}
+
+.btn-wa:hover {
+  background: #096340;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .btn-sm {
+    min-height: 44px;
+  }
+}

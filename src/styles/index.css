@@ -1,0 +1,20 @@
+/* Urutan penting: dasar, lalu komponen, lalu halaman. Yang di bawah boleh menimpa yang di atas. */
+@import './base.css';
+@import './components/button.css';
+@import './components/navigation.css';
+@import './components/footer.css';
+@import './components/page-hero.css';
+@import './components/card.css';
+@import './components/map.css';
+@import './components/form.css';
+@import './components/report-form.css';
+@import './components/motion.css';
+@import './pages/beranda.css';
+@import './pages/peta.css';
+@import './pages/detail.css';
+@import './pages/cuaca.css';
+@import './pages/riwayat.css';
+@import './pages/info-resmi.css';
+@import './pages/tentang.css';
+@import './pages/bantuan.css';
+@import './pages/masuk.css';

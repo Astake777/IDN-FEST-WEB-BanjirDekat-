@@ -1,0 +1,413 @@
+.main-app {
+  min-height: calc(100dvh - 64px);
+}
+
+.peta {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  height: calc(100dvh - 64px);
+}
+
+.peta-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.peta-side-head h1 {
+  font-size: 24px;
+}
+
+.peta-side-head p {
+  font-size: 14px;
+}
+
+.status-filter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.status-tile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.status-tile-num {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.status-tile-bahaya .status-tile-num {
+  color: var(--bahaya);
+}
+
+.status-tile-siaga .status-tile-num {
+  color: var(--siaga);
+}
+
+.status-tile-waspada .status-tile-num {
+  color: var(--waspada);
+}
+
+.status-tile-aman .status-tile-num {
+  color: var(--aman);
+}
+
+.status-tile:hover {
+  background: var(--bg);
+}
+
+.status-tile-bahaya[aria-pressed='true'] {
+  background: var(--bahaya-bg);
+  border-color: var(--bahaya);
+}
+
+.status-tile-siaga[aria-pressed='true'] {
+  background: var(--siaga-bg);
+  border-color: var(--siaga);
+}
+
+.status-tile-waspada[aria-pressed='true'] {
+  background: var(--waspada-bg);
+  border-color: var(--waspada);
+}
+
+.status-tile-aman[aria-pressed='true'] {
+  background: var(--aman-bg);
+  border-color: var(--aman);
+}
+
+.peta-tabs {
+  display: flex;
+}
+
+.peta-tabs button {
+  flex: 1;
+}
+
+.peta-notice {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-card);
+  background: var(--navy);
+  color: var(--on-navy-2);
+  font-size: 14px;
+}
+
+.peta-notice svg {
+  flex: none;
+  color: #f5c451;
+  margin-top: 2px;
+}
+
+.peta-notice strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.peta-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.report-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.report-card-photo {
+  flex: none;
+  width: 72px;
+  height: 64px;
+  border-radius: 8px;
+}
+
+.report-card-main {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.report-card-title {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.report-card-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.report-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.report-card-side .icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.peta-map {
+  position: relative;
+  min-height: 0;
+}
+
+.peta-canvas {
+  height: 100%;
+}
+
+.layer-panel {
+  position: absolute;
+  top: 16px;
+  left: 56px;
+  z-index: 500;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-1),
+    0 0 0 1px var(--line);
+}
+
+/* Hanya tampil di HP. */
+.layer-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Panel mengalah saat popup laporan terbuka supaya judulnya tidak tertutup. */
+.peta-map:has(.leaflet-popup) .layer-panel {
+  visibility: hidden;
+}
+
+.layer-panel legend {
+  float: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.locate {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 500;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.locate .icon-btn {
+  box-shadow: var(--shadow-1);
+}
+
+.locate-msg {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  box-shadow: var(--shadow-1);
+}
+
+.peta-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 24px;
+  max-width: calc(100% - 248px); /* sisakan tempat tombol Lapor */
+  z-index: 500;
+}
+
+.legend-sumber {
+  display: none;
+  color: var(--ink-3);
+}
+
+.peta-report {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  z-index: 500;
+  min-height: 52px;
+}
+
+.peta-canvas .leaflet-bottom.leaflet-right {
+  bottom: 84px;
+}
+
+.peta-map:has(.legend-bahaya) .leaflet-bottom.leaflet-right {
+  bottom: 136px;
+}
+
+@media (max-width: 960px) {
+  .peta {
+    grid-template-columns: 1fr;
+    grid-template-rows: 62dvh auto;
+    height: auto;
+  }
+
+  .peta-map {
+    order: -1;
+  }
+
+  .peta-tabs {
+    scroll-margin-top: 80px;
+  }
+
+  .peta-side {
+    overflow: visible;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Legenda menempel di tepi bawah dan memuat sumber petanya, jadi label bawaan Leaflet tidak perlu tampil. */
+  .peta-canvas .leaflet-bottom.leaflet-right,
+  .peta-map:has(.legend-bahaya) .leaflet-bottom.leaflet-right {
+    bottom: 0;
+  }
+
+  .peta-map:not(:has(.leaflet-popup)) .leaflet-control-attribution {
+    display: none;
+  }
+
+  .map-legend .legend-sumber {
+    display: inline;
+    margin-left: auto;
+    font-size: 12px;
+  }
+
+  .peta-legend {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    padding: 10px 16px;
+    border-radius: 0;
+    font-size: 14px;
+  }
+
+  /* Pilihan lapisan dilipat menjadi satu tombol supaya peta tidak tertutup. */
+  .layer-panel {
+    top: 10px;
+    left: 56px;
+    padding: 0;
+    border-radius: var(--r-ctl);
+  }
+
+  .layer-panel legend {
+    display: none;
+  }
+
+  .layer-toggle {
+    display: inline-flex;
+  }
+
+  .layer-panel.is-open {
+    z-index: 501; /* di atas pesan lokasi */
+  }
+
+  .layer-panel:not(.is-open) .check {
+    display: none;
+  }
+
+  .layer-panel .check {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .locate {
+    top: 10px;
+    right: 12px;
+  }
+
+  /* Popup memenuhi peta, jadi semua kontrol lain mengalah. */
+  .peta-map:has(.leaflet-popup) :is(.peta-legend, .locate) {
+    visibility: hidden;
+  }
+
+  .peta-tabs button,
+  .report-card-side .icon-btn {
+    min-height: 44px;
+  }
+
+  .report-card-side .icon-btn {
+    width: 44px;
+  }
+
+  .peta-report {
+    display: none;
+  }
+
+  .peta {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .report-card-meta {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+
+  .report-card-meta span {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .status-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+}

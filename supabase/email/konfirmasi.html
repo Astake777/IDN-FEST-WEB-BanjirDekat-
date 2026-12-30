@@ -1,0 +1,108 @@
+<!--
+  Subjek yang disarankan: Konfirmasi akun BanjirDekat
+  Tempel di Supabase Dashboard > Authentication > Emails > Templates > Confirm sign up.
+  Lihat supabase/email/README.md untuk langkah lengkapnya.
+-->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Konfirmasi akun BanjirDekat</title>
+  </head>
+  <body style="margin: 0; padding: 0; background: #f3f6fa">
+    <!-- Teks pratinjau yang tampil di daftar email, disembunyikan dari isi surat. -->
+    <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; color: #f3f6fa">
+      Satu klik lagi untuk mengaktifkan akun BanjirDekat kamu.
+    </div>
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      style="background: #f3f6fa"
+    >
+      <tr>
+        <td align="center" style="padding: 24px 12px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 560px; background: #ffffff; border-radius: 16px; overflow: hidden"
+          >
+            <tr>
+              <td style="background: #0b2343; padding: 24px 32px; font-family: Arial, Helvetica, sans-serif">
+                <p style="margin: 0; font-size: 22px; font-weight: 700; color: #ffffff">BanjirDekat</p>
+                <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #b9c8dc">
+                  Peta banjir warga Kec. Cimanggis
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 32px; font-family: Arial, Helvetica, sans-serif; color: #0e1b2e">
+                <p style="margin: 0 0 16px; font-size: 18px; line-height: 26px; font-weight: 700">
+                  Selamat datang di BanjirDekat
+                </p>
+                <p style="margin: 0 0 16px; font-size: 16px; line-height: 24px; color: #3a4a60">
+                  Klik tombol di bawah untuk mengonfirmasi email dan mengaktifkan akun kamu. Dengan akun,
+                  laporanmu tercatat atas namamu.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" bgcolor="#1d5fd1" style="border-radius: 10px">
+                      <a
+                        href="{{ .ConfirmationURL }}"
+                        style="
+                          display: inline-block;
+                          padding: 14px 28px;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 16px;
+                          font-weight: 700;
+                          line-height: 20px;
+                          color: #ffffff;
+                          text-decoration: none;
+                          border-radius: 10px;
+                        "
+                      >
+                        Konfirmasi akun
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin: 24px 0 8px; font-size: 14px; line-height: 20px; color: #56667b">
+                  Tombolnya tidak muncul? Salin tautan ini ke browser:
+                </p>
+                <p style="margin: 0; font-size: 14px; line-height: 20px; word-break: break-all">
+                  <a href="{{ .ConfirmationURL }}" style="color: #1d5fd1">{{ .ConfirmationURL }}</a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0 32px 32px; font-family: Arial, Helvetica, sans-serif">
+                <p
+                  style="
+                    margin: 0;
+                    padding-top: 20px;
+                    border-top: 1px solid #e3e9f1;
+                    font-size: 14px;
+                    line-height: 20px;
+                    color: #56667b;
+                  "
+                >
+                  Abaikan email ini kalau bukan kamu yang mendaftar.
+                </p>
+                <p style="margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #56667b">
+                  If you did not sign up, you can ignore this email.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

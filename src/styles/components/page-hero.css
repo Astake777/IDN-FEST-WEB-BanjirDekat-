@@ -1,0 +1,120 @@
+.page-hero {
+  position: relative;
+  color: var(--on-navy);
+  overflow: hidden;
+  background: var(--depth);
+  padding: 80px 0 128px;
+}
+
+.page-hero-warm {
+  background: var(--depth-warm);
+}
+
+.page-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.page-hero .lead {
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--on-navy-2);
+  font-size: 18px;
+}
+
+.page-hero-warm .lead {
+  color: #f1d9c8;
+}
+
+.page-warm .waterline path {
+  fill: var(--warm-bg);
+}
+
+.page-warm {
+  background: var(--warm-bg);
+}
+
+.page-body {
+  display: grid;
+  gap: 24px;
+  margin-top: -40px;
+  position: relative;
+  padding-bottom: 96px;
+}
+
+.page-warm .page-hero {
+  background: var(--warm);
+}
+
+.page-warm .stat-label svg,
+.page-warm .row-icon {
+  color: var(--sun);
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tab antar halaman cuaca, di dalam hero berlatar gelap. */
+.tab-cuaca {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tab-cuaca a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab-cuaca a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.tab-cuaca a[aria-current='page'] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.page-body > .demo-note {
+  justify-self: start;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+}
+
+@media (max-width: 720px) {
+  .page-hero {
+    padding: 56px 0 104px;
+  }
+
+  .page-hero .lead {
+    font-size: 16px;
+  }
+
+  .tab-cuaca {
+    display: flex;
+  }
+
+  .tab-cuaca a {
+    flex: 1 1 auto;
+    padding: 0 8px;
+  }
+}

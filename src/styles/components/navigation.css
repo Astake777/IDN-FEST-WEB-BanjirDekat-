@@ -1,0 +1,399 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-water {
+  background: var(--navy);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--on-navy);
+}
+
+.nav-warm {
+  background: var(--warm);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.nav-light {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1440px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo img {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.nav-links svg,
+.menu-bawah {
+  display: none;
+}
+
+/* Di desktop panel menu tidak tampil sendiri, isinya langsung ikut baris navigasi. */
+.menu-panel {
+  display: contents;
+}
+
+.nav-links a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: inherit;
+  opacity: 0.78;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    opacity var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.nav-links a[aria-current='page'] {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-light .nav-links a[aria-current='page'] {
+  background: var(--surface-2);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-login {
+  color: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 4px;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-color: rgba(127, 140, 160, 0.4);
+  border-radius: var(--r-ctl);
+  background: transparent;
+}
+
+/* Lapisan polish: kedalaman hero, kartu, dan animasi pendukung.
+  Gradien yang dipakai hanya satu rona (biru tua -> biru), alasannya: kesan kedalaman air.
+  Semua gerak mati otomatis kalau pengguna memilih "kurangi gerak" di sistemnya. */
+.nav-water :focus-visible,
+.nav-warm :focus-visible,
+.home-hero :focus-visible,
+.page-hero :focus-visible,
+.national :focus-visible,
+.cta-band :focus-visible,
+.footer :focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 3px;
+}
+
+.tabbar {
+  display: none;
+}
+
+.bahasa-penuh {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .nav-toggle {
+    display: grid;
+  }
+
+  .nav-login,
+  .bahasa-ringkas {
+    display: none;
+  }
+
+  .bahasa-penuh {
+    display: grid;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .menu-panel {
+    position: fixed;
+    inset: 64px 0 0 0;
+    z-index: 1090;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    padding: 8px 16px 24px;
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .menu-panel.is-open {
+    display: flex;
+  }
+
+  .nav-light .menu-panel {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .nav-warm .menu-panel {
+    background: var(--warm);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .nav-links svg {
+    display: block;
+    flex: none;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--r-ctl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 16px;
+  }
+
+  .nav-light .nav-links a {
+    border-bottom-color: var(--line);
+  }
+
+  .nav-links a[aria-current='page'] {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-light .nav-links a[aria-current='page'] {
+    background: var(--surface-2);
+  }
+
+  .menu-bawah {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+  }
+
+  .menu-masuk {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .menu-masuk .btn,
+  .menu-akun {
+    width: 100%;
+  }
+
+  .bahasa-penuh {
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--r-ctl);
+    overflow: hidden;
+  }
+
+  .nav-light .bahasa-penuh {
+    border-color: var(--line-2);
+  }
+
+  .bahasa-penuh button {
+    min-height: 48px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .bahasa-penuh button[aria-pressed='true'] {
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .nav-light .bahasa-penuh button[aria-pressed='true'] {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  body:has(.menu-panel.is-open) {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-lapor {
+    display: none;
+  }
+
+  /* Ruang di bawah agar isi menu tidak tertutup bilah bawah. */
+  .menu-panel {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .tabbar :is(a, button) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    height: 60px;
+    padding: 0 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .tabbar a:hover {
+    text-decoration: none;
+  }
+
+  .tabbar a[aria-current] {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .tabbar button {
+    color: var(--bahaya);
+    font-weight: 600;
+  }
+
+  .tabbar-lapor {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -20px;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: #c62424;
+    color: #fff;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-inner {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .nav-actions .btn {
+    padding: 0 12px;
+  }
+
+  .bahasa-ringkas button {
+    padding: 0 8px;
+  }
+
+  .logo {
+    gap: 8px;
+    min-height: 44px;
+    font-size: 17px;
+  }
+
+  .logo img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Bahasa ringkas di bilah atas: "ID | EN". */
+.bahasa-ringkas {
+  border: 1px solid rgba(127, 140, 160, 0.4);
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+}
+
+.bahasa-ringkas button {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.bahasa-ringkas button + button {
+  border-left: 1px solid rgba(127, 140, 160, 0.4);
+}
+
+.bahasa-ringkas button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 1;
+}
+
+.nav-light .bahasa-ringkas button[aria-pressed='true'] {
+  background: var(--surface-2);
+}
+
+@media (min-width: 1181px) {
+  .bahasa-ringkas {
+    display: inline-flex;
+  }
+}

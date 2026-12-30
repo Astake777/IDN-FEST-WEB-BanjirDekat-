@@ -1,0 +1,376 @@
+.modal {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: modal-in var(--slow) var(--ease);
+}
+
+.modal::backdrop {
+  background: rgba(11, 35, 67, 0.5);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-head .icon-btn {
+  flex: none;
+}
+
+.modal-head h2 {
+  font-size: 22px;
+}
+
+.modal-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.modal-body {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+.sent {
+  align-content: start;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 28px;
+  text-align: center;
+}
+
+.sent p {
+  max-width: 44ch;
+  color: var(--ink-3);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field > label,
+.field > legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.field > label {
+  margin-bottom: 0;
+}
+
+.req {
+  color: var(--bahaya);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.field-error {
+  font-size: 14px;
+  color: var(--bahaya);
+}
+
+input[type='text'],
+input:not([type]),
+input[type='email'],
+input[type='password'],
+input[type='date'],
+input[type='time'],
+input[type='search'],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6e7d90;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.input-icon input {
+  padding-left: 38px;
+}
+
+.foto-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.foto-thumb {
+  position: relative;
+  width: 104px;
+  height: 84px;
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+}
+
+.foto-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-thumb button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 27, 46, 0.75);
+  color: #fff;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.choice:hover {
+  background: var(--bg);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice strong {
+  display: block;
+  font-weight: 500;
+}
+
+.choice small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.choice-siaga:has(input:checked),
+.choice-bahaya:has(input:checked) {
+  border-color: var(--siaga);
+  background: var(--siaga-bg);
+  box-shadow: inset 0 0 0 1px var(--siaga);
+}
+
+.choice-bahaya:has(input:checked) {
+  border-color: var(--bahaya);
+  background: var(--bahaya-bg);
+  box-shadow: inset 0 0 0 1px var(--bahaya);
+}
+
+.choice-aman:has(input:checked) {
+  border-color: var(--aman);
+  background: var(--aman-bg);
+  box-shadow: inset 0 0 0 1px var(--aman);
+}
+
+.choice-waspada:has(input:checked) {
+  border-color: #c08a00;
+  background: var(--waspada-bg);
+  box-shadow: inset 0 0 0 1px #c08a00;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+
+.check-sm {
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.check-sm input {
+  width: 18px;
+  height: 18px;
+}
+
+.hint svg {
+  flex: none;
+}
+
+.choice-besar {
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.choice-besar .gauge {
+  width: 72px;
+  height: 108px;
+}
+
+.choice-jalan {
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px 18px;
+}
+
+.foto-pilih {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.foto-pilih button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 12px;
+  border: 2px dashed var(--blue);
+  border-radius: var(--r-card);
+  background: var(--blue-50);
+  color: var(--blue-hover);
+  font-weight: 600;
+}
+
+.foto-pilih button:disabled {
+  opacity: 0.5;
+}
+
+.sent .btn {
+  width: 100%;
+  max-width: 340px;
+}
+
+.sent > svg {
+  animation: berhasil 500ms var(--ease) both;
+}
+
+@media (max-width: 720px) {
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modal-head,
+  .modal-body,
+  .modal-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

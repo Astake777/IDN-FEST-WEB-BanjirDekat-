@@ -1,23 +1,18 @@
-// Hujan di latar hero. Tetes yang dekat lebih panjang, cepat, dan jelas daripada yang jauh.
-// Posisinya deterministik supaya tidak berubah tiap render.
-export default function Rain({ drops = 36 }) {
+// Hujan di latar hero. Tiap lapis adalah satu gambar tetes berulang yang bergerak utuh, bukan puluhan
+// tetes yang dianimasikan sendiri-sendiri, supaya tetap ringan di HP. Lapis ganjil lebih jauh dan pelan.
+export default function Rain({ lapis = 3 }) {
   return (
     <div className="rain" aria-hidden="true">
-      {Array.from({ length: drops }, (_, i) => {
-        const dekat = ((i * 29) % 10) / 9
-        return (
-          <i
-            key={i}
-            style={{
-              '--x': `${(i * 37) % 118}%`,
-              '--d': `${((i * 53) % 100) / -50}s`,
-              '--s': `${1.7 - dekat * 0.9}s`,
-              '--o': 0.1 + dekat * 0.3,
-              height: `${36 + dekat * 70}px`,
-            }}
-          />
-        )
-      })}
+      {Array.from({ length: lapis }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            '--x': `${i * 230}px`,
+            '--s': `${(i % 2 ? 1.3 : 0.8) + i * 0.07}s`,
+            '--o': i % 2 ? 0.22 : 0.42,
+          }}
+        />
+      ))}
     </div>
   )
 }

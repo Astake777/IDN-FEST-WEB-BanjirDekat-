@@ -67,7 +67,7 @@ export function Stat({ icon: Icon, label, value, note, tone }) {
 export function PageHero({ title, lead, tone = 'water', rain = 0, air, children }) {
   return (
     <header className={`page-hero page-hero-${tone}`}>
-      {rain > 0 && <Rain drops={rain} />}
+      {rain > 0 && <Rain lapis={rain} />}
       <div className="container page-hero-inner">
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}

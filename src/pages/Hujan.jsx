@@ -28,7 +28,8 @@ const BADGE_TONE = { lebat: 'bahaya', sedang: 'info', ringan: 'aman' }
 const RISIKO = { berawan: t('Rendah'), ringan: t('Rendah'), sedang: t('Sedang'), lebat: t('Tinggi') }
 const LANGKAH_WAKTU = 5
 // Hujan di latar hanya turun kalau BMKG memprakirakan hujan sekarang, dan makin rapat kalau makin lebat.
-const TETES = { ringan: 16, sedang: 36, lebat: 64 }
+// Lapis animasi hujan. Gerimis tipis tetap tampil saat tidak hujan, dan makin rapat mengikuti BMKG.
+const LAPIS_HUJAN = { berawan: 2, ringan: 3, sedang: 4, lebat: 5 }
 
 export default function Hujan() {
   const { openReport } = useOutletContext()
@@ -60,7 +61,7 @@ export default function Hujan() {
   return (
     <>
       <PageHero
-        rain={TETES[top?.hujan]}
+        rain={LAPIS_HUJAN[top?.hujan ?? 'berawan']}
         air={sedangHujan.length ? 'hujan' : 'tenang'}
         title={t('Hujan di Kec. Cimanggis')}
         lead={t('Prakiraan BMKG per kelurahan untuk sekarang sampai 12 jam ke depan, dibagi tiap 3 jam.')}
@@ -103,11 +104,6 @@ export default function Hujan() {
               {t('Peta prakiraan hujan')}
             </h2>
             <div className="rain-map">
-              {info && (
-                <p className="rain-info" role="status">
-                  {info}
-                </p>
-              )}
               <BaseMap zoom={14} className="rain-canvas" label={t('Peta prakiraan hujan')}>
                 {data.map((k) => {
                   const kat = k.slot[langkah]?.hujan ?? 'berawan'
@@ -163,6 +159,11 @@ export default function Hujan() {
                   © OpenStreetMap
                 </a>
               </div>
+              {info && (
+                <p className="rain-info" role="status">
+                  {info}
+                </p>
+              )}
             </div>
           </section>
 

@@ -2,3 +2,5 @@ dist
 package-lock.json
 src/assets
 supabase/*.sql
+.*/
+!.github/

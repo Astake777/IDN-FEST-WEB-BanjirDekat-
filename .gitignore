@@ -22,13 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Claude / AI tooling
-.claude/
-.claude-flow/
-.swarm/
-.hive-mind/
-.mcp.json
-CLAUDE.md
-CLAUDE.local.md
-AGENTS.md

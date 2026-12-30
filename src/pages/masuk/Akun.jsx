@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import { EyeOff, LogOut, Pencil, RotateCcw, X } from 'lucide-react'
 import { Badge, DataState, Foto, Keabsahan } from '../../components/ui'
+import Rain from '../../components/Rain'
 import WaterLine from '../../components/WaterLine'
 import { LEVELS } from '../../data/konstanta'
 import { LOKAL, t } from '../../lib/bahasa'
@@ -206,6 +207,7 @@ export default function Akun({ akun }) {
             <dd>{angka(pantau, pantau.data.length)}</dd>
           </div>
         </dl>
+        <Rain />
         <WaterLine />
       </header>
 

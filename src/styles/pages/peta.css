@@ -1,4 +1,6 @@
 .main-app {
+  position: relative;
+  isolation: isolate;
   min-height: calc(100dvh - 64px);
 }
 
@@ -18,11 +20,26 @@
   border-right: 1px solid var(--line);
 }
 
+.peta-side-head {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  margin: -24px -20px 0;
+  padding: 28px 20px;
+  background: var(--depth);
+  color: var(--on-navy);
+}
+
+.peta-side-head :is(h1, p) {
+  position: relative;
+}
+
 .peta-side-head h1 {
   font-size: 24px;
 }
 
 .peta-side-head p {
+  color: var(--on-navy-2);
   font-size: 14px;
 }
 
@@ -320,6 +337,13 @@
     overflow: visible;
     border-right: 0;
     border-radius: 20px 20px 0 0;
+  }
+
+  .peta-side-head {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .peta-side {
     box-shadow: 0 -8px 24px rgba(14, 27, 46, 0.1);
   }
 }

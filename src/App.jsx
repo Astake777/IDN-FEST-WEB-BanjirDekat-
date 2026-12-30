@@ -1,36 +1,54 @@
 import { lazy } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import Layout from './components/Layout'
+import { PageHero } from './components/ui'
 import Beranda from './pages/beranda/Beranda'
 import { t } from './lib/bahasa'
+import { useLokasiTampil } from './lib/pindah'
 
-// Halaman lain baru diunduh saat dibuka, supaya kunjungan pertama ringan.
-const Peta = lazy(() => import('./pages/peta/Peta'))
-const Detail = lazy(() => import('./pages/detail/Detail'))
-const Hujan = lazy(() => import('./pages/Hujan'))
-const Ramalan = lazy(() => import('./pages/Ramalan'))
-const Kemarau = lazy(() => import('./pages/Kemarau'))
-const Riwayat = lazy(() => import('./pages/Riwayat'))
-const InfoResmi = lazy(() => import('./pages/InfoResmi'))
-const Tentang = lazy(() => import('./pages/Tentang'))
-const Bantuan = lazy(() => import('./pages/bantuan/Bantuan'))
-const Masuk = lazy(() => import('./pages/Masuk'))
+// Halaman lain baru diunduh saat dibuka, supaya kunjungan pertama ringan. Key = bagian pertama alamatnya.
+const UNDUH = {
+  peta: () => import('./pages/peta/Peta'),
+  lokasi: () => import('./pages/detail/Detail'),
+  hujan: () => import('./pages/Hujan'),
+  ramalan: () => import('./pages/Ramalan'),
+  kemarau: () => import('./pages/Kemarau'),
+  riwayat: () => import('./pages/Riwayat'),
+  'info-resmi': () => import('./pages/InfoResmi'),
+  tentang: () => import('./pages/Tentang'),
+  bantuan: () => import('./pages/bantuan/Bantuan'),
+  masuk: () => import('./pages/Masuk'),
+}
+const Peta = lazy(UNDUH.peta)
+const Detail = lazy(UNDUH.lokasi)
+const Hujan = lazy(UNDUH.hujan)
+const Ramalan = lazy(UNDUH.ramalan)
+const Kemarau = lazy(UNDUH.kemarau)
+const Riwayat = lazy(UNDUH.riwayat)
+const InfoResmi = lazy(UNDUH['info-resmi'])
+const Tentang = lazy(UNDUH.tentang)
+const Bantuan = lazy(UNDUH.bantuan)
+const Masuk = lazy(UNDUH.masuk)
+
+const unduhHalaman = (pathname) => UNDUH[pathname.split('/')[1]]?.()
 
 function NotFound() {
   return (
-    <section className="container section narrow">
-      <h1>{t('Halaman tidak ditemukan')}</h1>
-      <p className="muted">{t('Alamat ini tidak ada. Kembali ke peta untuk melihat kondisi terbaru.')}</p>
-      <Link to="/peta" className="btn btn-primary">
+    <PageHero
+      title={t('Halaman tidak ditemukan')}
+      lead={t('Alamat ini tidak ada. Kembali ke peta untuk melihat kondisi terbaru.')}
+    >
+      <Link to="/peta" className="btn btn-primary hero-tombol">
         {t('Buka peta banjir')}
       </Link>
-    </section>
+    </PageHero>
   )
 }
 
 export default function App() {
+  const lokasi = useLokasiTampil(unduhHalaman)
   return (
-    <Routes>
+    <Routes location={lokasi}>
       <Route element={<Layout />}>
         <Route index element={<Beranda />} />
         <Route path="peta" element={<Peta />} />

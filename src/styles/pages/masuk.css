@@ -302,7 +302,7 @@
   fill: #174a86;
 }
 
-.akun-kepala > :not(.waterline) {
+.akun-kepala > :not(.waterline, .rain) {
   position: relative;
   z-index: 1;
 }

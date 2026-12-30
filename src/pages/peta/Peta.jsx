@@ -11,6 +11,7 @@ import {
   SaatDigeser,
   TitikSaya,
 } from '../../components/FloodMap'
+import Rain from '../../components/Rain'
 import { DataState } from '../../components/ui'
 import { LEVELS, STATUS } from '../../data/konstanta'
 import { t } from '../../lib/bahasa'
@@ -90,8 +91,9 @@ export default function Peta() {
     <div className="peta">
       <aside className="peta-side" aria-label={t('Kondisi wilayah')}>
         <div className="peta-side-head">
+          <Rain />
           <h1>{t('Keadaan sekarang')}</h1>
-          <p className="muted">
+          <p>
             {siap ? t('{n} laporan dalam 24 jam', { n: data.length }) : t('Kondisi belum diketahui')} ·{' '}
             {t('Depok dan sekitarnya')}
           </p>

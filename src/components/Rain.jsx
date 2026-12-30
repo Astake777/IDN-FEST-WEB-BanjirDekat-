@@ -1,8 +1,9 @@
 // Hujan di latar hero. Tiap lapis adalah satu gambar tetes berulang yang bergerak utuh, bukan puluhan
 // tetes yang dianimasikan sendiri-sendiri, supaya tetap ringan di HP. Lapis ganjil lebih jauh dan pelan.
-export default function Rain({ lapis = 3 }) {
+// `terang`: untuk halaman berlatar terang, hujannya di belakang isi dan memudar ke bawah.
+export default function Rain({ lapis = 3, terang = false }) {
   return (
-    <div className="rain" aria-hidden="true">
+    <div className={`rain ${terang ? 'rain-terang' : ''}`} aria-hidden="true">
       {Array.from({ length: lapis }, (_, i) => (
         <i
           key={i}

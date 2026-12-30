@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Megaphone, Menu, X } from 'lucide-react'
 import { useRevealOnScroll } from '../lib/gerak'
 import { useAkun } from '../lib/auth'
 import { t } from '../lib/bahasa'
+import Rain from './Rain'
 import Footer from './layout/Footer'
 import Logo from './layout/Logo'
 import PilihBahasa from './layout/PilihBahasa'
@@ -130,8 +131,9 @@ export default function Layout() {
   const isApp = APP_PAGES.some((p) => pathname.startsWith(p))
   const tone = isApp ? 'light' : pathname.startsWith('/kemarau') ? 'warm' : 'water'
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
+  // Sebelum layar digambar, supaya transisi halaman dimulai dari atas.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
   useRevealOnScroll(pathname)
 
@@ -164,6 +166,7 @@ export default function Layout() {
         onReport={openReport}
       />
       <main id="konten" className={isApp ? 'main-app' : ''} inert={menuBuka}>
+        {isApp && pathname !== '/peta' && <Rain lapis={2} terang />}
         <Suspense
           fallback={
             <div className="halaman-muat" role="status">

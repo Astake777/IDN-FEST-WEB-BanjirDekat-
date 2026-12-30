@@ -75,7 +75,7 @@ export default function LangkahLokasi({ hidden, awal, lokasi, onLokasi, ketinggi
         {lokasi && (
           <Marker position={lokasi} icon={pinIcon(LEVELS[ketinggian]?.status ?? 'siaga')}>
             {alamat.teks && (
-              <Tooltip permanent direction="top" offset={[0, -36]}>
+              <Tooltip permanent direction="top" offset={[0, -42]}>
                 {alamat.teks}
               </Tooltip>
             )}

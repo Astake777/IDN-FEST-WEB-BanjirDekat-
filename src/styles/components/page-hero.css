@@ -53,6 +53,10 @@
   color: var(--sun);
 }
 
+.hero-tombol {
+  margin-top: 24px;
+}
+
 .page-hero-inner {
   position: relative;
   z-index: 1;

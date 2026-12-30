@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useOutletContext, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff, Info } from 'lucide-react'
+import Rain from '../../components/Rain'
 import WaterLine from '../../components/WaterLine'
 import { t } from '../../lib/bahasa'
 import {
@@ -217,6 +218,7 @@ export default function Masuk() {
         />
       </div>
       <aside className="auth-panel">
+        <Rain />
         <WaterLine />
         <div className="auth-panel-isi">
           <p className="auth-panel-judul">{t('Satu akun untuk laporanmu')}</p>

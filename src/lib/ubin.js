@@ -1,6 +1,6 @@
 import L from 'leaflet'
 
-const URL_UBIN = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+export const URL_UBIN = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const AIR = [150, 200, 235]
 const POHON = [217, 234, 222]
 const JALAN_BESAR = [203, 214, 229]

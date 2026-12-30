@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import {
   MapContainer,
+  TileLayer,
   AttributionControl,
   Marker,
   Popup,
@@ -14,7 +15,7 @@ import {
 import { CENTER, LEVELS, STATUS_COLOR } from '../data/konstanta'
 import { pinLaporan } from '../lib/pin'
 import { BATAS_BAHAYA, URL_BAHAYA } from '../lib/resmi'
-import { UbinTenang } from '../lib/ubin'
+import { URL_UBIN, UbinTenang } from '../lib/ubin'
 import { t } from '../lib/bahasa'
 
 function PetaDasar() {
@@ -31,6 +32,7 @@ export function BaseMap({
   zoom = 14,
   interactive = true,
   className = '',
+  petaAsli = false, // ubin OpenStreetMap apa adanya, tanpa diwarnai ulang
   children,
   label = t('Peta banjir'),
 }) {
@@ -48,7 +50,7 @@ export function BaseMap({
         attributionControl={false}
       >
         <AttributionControl prefix={false} />
-        <PetaDasar />
+        {petaAsli ? <TileLayer url={URL_UBIN} /> : <PetaDasar />}
         {children}
       </MapContainer>
     </div>

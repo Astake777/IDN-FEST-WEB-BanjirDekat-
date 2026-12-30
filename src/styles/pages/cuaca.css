@@ -6,6 +6,10 @@
   height: 520px;
 }
 
+.rain-canvas .leaflet-tile-pane {
+  filter: saturate(0.3) brightness(1.04);
+}
+
 .rain-legend {
   position: absolute;
   top: 16px;

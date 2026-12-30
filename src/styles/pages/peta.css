@@ -38,61 +38,48 @@
   gap: 2px;
   min-height: 64px;
   padding: 10px 14px;
-  border: 1px solid var(--line-2);
+  border: 1.5px solid transparent;
   border-radius: var(--r-card);
-  background: var(--surface);
+  background: var(--muda);
   text-align: left;
   font-size: 14px;
   color: var(--ink-2);
-  transition:
-    background-color var(--fast) var(--ease),
-    border-color var(--fast) var(--ease);
+  transition: border-color var(--fast) var(--ease);
+}
+
+.status-tile-bahaya {
+  --muda: var(--bahaya-bg);
+  --tegas: var(--bahaya);
+}
+
+.status-tile-siaga {
+  --muda: var(--siaga-bg);
+  --tegas: var(--siaga);
+}
+
+.status-tile-waspada {
+  --muda: var(--waspada-bg);
+  --tegas: var(--waspada);
+}
+
+.status-tile-aman {
+  --muda: var(--aman-bg);
+  --tegas: var(--aman);
 }
 
 .status-tile-num {
+  color: var(--tegas);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.1;
 }
 
-.status-tile-bahaya .status-tile-num {
-  color: var(--bahaya);
-}
-
-.status-tile-siaga .status-tile-num {
-  color: var(--siaga);
-}
-
-.status-tile-waspada .status-tile-num {
-  color: var(--waspada);
-}
-
-.status-tile-aman .status-tile-num {
-  color: var(--aman);
-}
-
 .status-tile:hover {
-  background: var(--bg);
+  border-color: var(--line-2);
 }
 
-.status-tile-bahaya[aria-pressed='true'] {
-  background: var(--bahaya-bg);
-  border-color: var(--bahaya);
-}
-
-.status-tile-siaga[aria-pressed='true'] {
-  background: var(--siaga-bg);
-  border-color: var(--siaga);
-}
-
-.status-tile-waspada[aria-pressed='true'] {
-  background: var(--waspada-bg);
-  border-color: var(--waspada);
-}
-
-.status-tile-aman[aria-pressed='true'] {
-  background: var(--aman-bg);
-  border-color: var(--aman);
+.status-tile[aria-pressed='true'] {
+  border-color: var(--tegas);
 }
 
 .peta-tabs {
@@ -143,6 +130,11 @@
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: var(--r-card);
+  transition: border-color var(--fast) var(--ease);
+}
+
+.report-card:hover {
+  border-color: var(--line-2);
 }
 
 .report-card-photo {
@@ -186,6 +178,7 @@
 
 .peta-map {
   position: relative;
+  isolation: isolate;
   min-height: 0;
 }
 
@@ -196,18 +189,35 @@
 .layer-panel {
   position: absolute;
   top: 16px;
-  left: 56px;
+  left: 16px;
+  right: 76px; /* sisakan tempat tombol lokasi dan zoom */
   z-index: 500;
-  display: grid;
-  gap: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
-  padding: 10px 14px;
+  padding: 0;
   border: 0;
-  border-radius: var(--r-card);
+  pointer-events: none; /* sela di antara pilihan tetap bisa dipakai menggeser peta */
+}
+
+.layer-panel > * {
+  pointer-events: auto;
+}
+
+.layer-panel .check {
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
   background: var(--surface);
-  box-shadow:
-    var(--shadow-1),
-    0 0 0 1px var(--line);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: var(--shadow-peta);
+}
+
+.layer-panel .check:hover {
+  background: var(--surface-2);
 }
 
 /* Hanya tampil di HP. */
@@ -225,20 +235,9 @@
   font-weight: 600;
 }
 
-/* Panel mengalah saat popup laporan terbuka supaya judulnya tidak tertutup. */
-.peta-map:has(.leaflet-popup) .layer-panel {
+/* Panel dan pesan lokasi mengalah saat popup laporan terbuka supaya judul dan tombol tutupnya tidak tertutup. */
+.peta-map:has(.leaflet-popup) :is(.layer-panel, .locate-msg) {
   visibility: hidden;
-}
-
-.layer-panel legend {
-  float: left;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  margin-bottom: 4px;
-  font-weight: 600;
-  font-size: 14px;
 }
 
 .locate {
@@ -246,13 +245,27 @@
   top: 16px;
   right: 16px;
   z-index: 500;
-  display: grid;
-  justify-items: end;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
   gap: 8px;
 }
 
 .locate .icon-btn {
-  box-shadow: var(--shadow-1);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-peta);
+}
+
+/* Tombol zoom berdiri di bawah tombol lokasi. */
+.peta-canvas .leaflet-top.leaflet-left {
+  top: 58px;
+  right: 16px;
+  left: auto;
+}
+
+.peta-canvas .leaflet-top.leaflet-left .leaflet-control {
+  margin-left: 0;
 }
 
 .locate-msg {
@@ -260,13 +273,13 @@
   border-radius: 8px;
   background: var(--surface);
   font-size: 14px;
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--shadow-peta);
 }
 
 .peta-legend {
   position: absolute;
   left: 16px;
-  bottom: 24px;
+  bottom: 32px;
   max-width: calc(100% - 248px); /* sisakan tempat tombol Lapor */
   z-index: 500;
 }
@@ -279,23 +292,15 @@
 .peta-report {
   position: absolute;
   right: 16px;
-  bottom: 24px;
+  bottom: 32px;
   z-index: 500;
   min-height: 52px;
-}
-
-.peta-canvas .leaflet-bottom.leaflet-right {
-  bottom: 84px;
-}
-
-.peta-map:has(.legend-bahaya) .leaflet-bottom.leaflet-right {
-  bottom: 136px;
 }
 
 @media (max-width: 960px) {
   .peta {
     grid-template-columns: 1fr;
-    grid-template-rows: 62dvh auto;
+    grid-template-rows: calc(62dvh + 20px) auto; /* 20px tertutup lembar isi */
     height: auto;
   }
 
@@ -308,18 +313,19 @@
   }
 
   .peta-side {
+    /* Lembar isi menumpang di tepi bawah peta. */
+    position: relative;
+    z-index: 1;
+    margin-top: -20px;
     overflow: visible;
     border-right: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 24px rgba(14, 27, 46, 0.1);
   }
 }
 
 @media (max-width: 720px) {
-  /* Legenda menempel di tepi bawah dan memuat sumber petanya, jadi label bawaan Leaflet tidak perlu tampil. */
-  .peta-canvas .leaflet-bottom.leaflet-right,
-  .peta-map:has(.legend-bahaya) .leaflet-bottom.leaflet-right {
-    bottom: 0;
-  }
-
+  /* Legenda memuat sumber petanya, jadi label bawaan Leaflet tidak perlu tampil. */
   .peta-map:not(:has(.leaflet-popup)) .leaflet-control-attribution {
     display: none;
   }
@@ -331,25 +337,26 @@
   }
 
   .peta-legend {
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 12px;
+    right: 12px;
+    bottom: 32px;
+    gap: 4px 14px;
     max-width: none;
-    padding: 10px 16px;
-    border-radius: 0;
-    font-size: 14px;
+    padding: 8px 14px;
   }
 
   /* Pilihan lapisan dilipat menjadi satu tombol supaya peta tidak tertutup. */
   .layer-panel {
-    top: 10px;
-    left: 56px;
-    padding: 0;
-    border-radius: var(--r-ctl);
-  }
-
-  .layer-panel legend {
-    display: none;
+    top: 12px;
+    left: 12px;
+    right: auto;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-peta);
+    pointer-events: auto;
   }
 
   .layer-toggle {
@@ -365,17 +372,30 @@
   }
 
   .layer-panel .check {
-    min-height: 44px;
-    padding: 0 14px;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .locate {
-    top: 10px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .locate-msg {
+    position: absolute;
+    top: 52px;
+    right: 52px;
+    width: max-content;
+    max-width: calc(100vw - 88px);
+  }
+
+  .peta-canvas .leaflet-top.leaflet-left {
+    top: 54px;
     right: 12px;
   }
 
   /* Popup memenuhi peta, jadi semua kontrol lain mengalah. */
-  .peta-map:has(.leaflet-popup) :is(.peta-legend, .locate) {
+  .peta-map:has(.leaflet-popup) :is(.peta-legend, .locate, .leaflet-control-zoom) {
     visibility: hidden;
   }
 

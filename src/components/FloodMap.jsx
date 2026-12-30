@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import {
   MapContainer,
-  TileLayer,
+  AttributionControl,
   Marker,
   Popup,
   Circle,
@@ -14,12 +14,17 @@ import {
 import { CENTER, LEVELS, STATUS_COLOR } from '../data/konstanta'
 import { pinLaporan } from '../lib/pin'
 import { BATAS_BAHAYA, URL_BAHAYA } from '../lib/resmi'
+import { UbinTenang } from '../lib/ubin'
 import { t } from '../lib/bahasa'
 
-// Ubin OpenStreetMap (gratis, wajib cantumkan atribusi). Warnanya diredam lewat CSS
-// supaya warna status banjir yang paling menonjol.
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+function PetaDasar() {
+  const map = useMap()
+  useEffect(() => {
+    const ubin = new UbinTenang().addTo(map)
+    return () => ubin.remove()
+  }, [map])
+  return null
+}
 
 export function BaseMap({
   center = CENTER,
@@ -40,9 +45,10 @@ export function BaseMap({
         doubleClickZoom={interactive}
         touchZoom={interactive}
         keyboard={interactive}
-        attributionControl
+        attributionControl={false}
       >
-        <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
+        <AttributionControl prefix={false} />
+        <PetaDasar />
         {children}
       </MapContainer>
     </div>
@@ -55,7 +61,13 @@ export function ZoneLayer({ zones }) {
       key={z.id}
       center={z.center}
       radius={z.radius}
-      pathOptions={{ color: STATUS_COLOR[z.status], weight: 1, dashArray: '4 4', fillOpacity: 0.16 }}
+      pathOptions={{
+        color: STATUS_COLOR[z.status],
+        weight: 1.5,
+        opacity: 0.45,
+        // Wilayah aman dibuat samar supaya yang banjir langsung terlihat.
+        fillOpacity: z.status === 'aman' ? 0.06 : 0.16,
+      }}
     />
   ))
 }

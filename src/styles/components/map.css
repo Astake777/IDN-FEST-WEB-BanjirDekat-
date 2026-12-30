@@ -76,8 +76,40 @@
   background: #e8edf3;
 }
 
-.map .leaflet-tile-pane {
-  filter: saturate(0.3) brightness(1.04);
+.map .leaflet-control-attribution {
+  padding: 2px 8px;
+  border-top-left-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-3);
+}
+
+.map .leaflet-control-attribution a {
+  color: inherit;
+}
+
+.map .leaflet-bar {
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-peta);
+}
+
+.map .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  border-color: var(--line);
+  color: var(--ink);
+  font: 500 22px/44px var(--font);
+}
+
+.map .leaflet-bar a:hover {
+  background: var(--surface-2);
+}
+
+.map .leaflet-bar a.leaflet-disabled {
+  background: var(--surface);
+  color: var(--ink-3);
+  opacity: 0.6;
 }
 
 .pin {
@@ -88,9 +120,9 @@
 
 /* Peta: penanda jatuh ke tempatnya. */
 .pin svg {
-  width: 30px;
-  height: 40px;
-  filter: drop-shadow(0 2px 2px rgba(14, 27, 46, 0.3));
+  width: 36px;
+  height: 46px;
+  filter: drop-shadow(0 3px 4px rgba(14, 27, 46, 0.28));
   position: relative;
   animation: jatuh 450ms var(--ease) both;
 }
@@ -117,6 +149,10 @@
 
 .pin .pin-body {
   fill: currentColor;
+}
+
+.pin .pin-tepi {
+  fill: #fff;
 }
 
 .leaflet-marker-icon:focus-visible {
@@ -212,7 +248,8 @@
   font-size: 14px;
 }
 
-.popup-link {
+.leaflet-container .popup-link {
+  color: var(--blue);
   display: block;
   margin-top: 4px;
   padding: 10px;
@@ -252,9 +289,9 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   padding: 10px 14px;
-  border-radius: var(--r-ctl);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--shadow-1);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-peta);
   font-size: 14px;
   color: var(--ink-2);
 }
@@ -409,10 +446,10 @@
   display: block;
   position: absolute;
   left: 50%;
-  top: 16px;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
+  top: 18px;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
   border-radius: 50%;
   background: currentColor;
   animation: ping 1.8s var(--ease) infinite;

@@ -55,6 +55,7 @@
     radial-gradient(900px 520px at 82% -10%, rgba(240, 140, 64, 0.28), transparent 70%),
     linear-gradient(180deg, #5e270c 0%, #7a3511 100%);
   --shadow-card: 0 1px 2px rgba(14, 27, 46, 0.05), 0 8px 24px rgba(14, 27, 46, 0.06);
+  --shadow-peta: 0 1px 3px rgba(14, 27, 46, 0.12), 0 6px 20px rgba(14, 27, 46, 0.12);
   --shadow-float: 0 18px 44px rgba(6, 18, 38, 0.28);
 }
 

@@ -8,7 +8,7 @@ const LAPISAN = [
   ['bahaya', t('Daerah rawan banjir (BNPB)')],
 ]
 
-// Di laptop selalu terbuka. Di HP dilipat menjadi satu tombol supaya peta tidak tertutup.
+// Di laptop berjajar di atas peta. Di HP dilipat menjadi satu tombol supaya peta tidak tertutup.
 export default function AturPeta({ layers, onUbah }) {
   const [buka, setBuka] = useState(false)
   return (
@@ -16,9 +16,6 @@ export default function AturPeta({ layers, onUbah }) {
       <button type="button" className="layer-toggle" aria-expanded={buka} onClick={() => setBuka((v) => !v)}>
         <Layers size={16} aria-hidden="true" /> {t('Atur peta')}
       </button>
-      <legend>
-        <Layers size={16} aria-hidden="true" /> {t('Atur peta')}
-      </legend>
       {LAPISAN.map(([key, label]) => (
         <label key={key} className="check check-sm">
           <input type="checkbox" checked={layers[key]} onChange={() => onUbah(key)} />

@@ -38,22 +38,18 @@
 }
 
 .btn-primary {
-  background: var(--blue);
+  background: var(--tombol-biru);
   color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--blue-hover);
 }
 
 .btn-alert {
-  background: #c62525;
+  background: var(--tombol-merah);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(179, 31, 31, 0.28);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
 }
 
-.btn-alert:hover {
-  background: #a81d1d;
+:is(.btn-primary, .btn-alert):hover {
+  filter: brightness(0.92);
 }
 
 .btn-quiet {
@@ -113,7 +109,7 @@
 }
 
 .btn-primary:not(.btn-sm) {
-  box-shadow: 0 8px 20px rgba(29, 95, 209, 0.24);
+  box-shadow: 0 6px 16px rgba(29, 111, 224, 0.35);
 }
 
 .icon-tile {

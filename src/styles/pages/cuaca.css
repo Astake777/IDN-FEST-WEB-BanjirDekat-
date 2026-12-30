@@ -108,13 +108,14 @@
   flex-wrap: wrap;
   padding: 32px;
   border-radius: var(--r-panel);
-  background: var(--blue);
+  background: linear-gradient(120deg, #1d4ed8, #1769c4 50%, #0b7383);
+  box-shadow: 0 16px 40px rgba(29, 111, 224, 0.25);
   color: #fff;
 }
 
 .today-date {
   font-size: 15px;
-  color: #dbe7fb;
+  color: #e6f0fd;
 }
 
 .today-temp img {
@@ -141,7 +142,7 @@
 }
 
 .today-sub {
-  color: #dbe7fb;
+  color: #e6f0fd;
 }
 
 .today-facts {
@@ -155,7 +156,7 @@
 .today-facts div {
   padding: 10px 14px;
   border-radius: var(--r-card);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(6, 22, 48, 0.24);
 }
 
 .today-facts dt {
@@ -163,7 +164,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: #dbe7fb;
+  color: #e6f0fd;
 }
 
 .today-facts dd {
@@ -183,8 +184,8 @@
   gap: 12px;
   align-content: start;
   justify-items: start;
-  background: var(--siaga-bg);
-  border-color: #f4c9a6;
+  background: linear-gradient(160deg, #fff7ed, #ffedd5);
+  border-color: #fdba74;
 }
 
 .alert-card.is-tenang {
@@ -219,7 +220,7 @@
 }
 
 .hour.is-now {
-  background: var(--ink);
+  background: linear-gradient(180deg, var(--blue), #0b6b7a);
   color: #fff;
 }
 
@@ -244,7 +245,7 @@
 .hour-bar span {
   width: 100%;
   border-radius: 4px;
-  background: var(--blue);
+  background: linear-gradient(0deg, var(--teal), var(--blue) 40px, var(--ungu) 56px);
 }
 
 .is-now .hour-bar span {
@@ -262,7 +263,7 @@
 }
 
 .is-now .hour-ket {
-  color: #c9d3e0;
+  color: #eaf4fd;
 }
 
 .days {
@@ -306,7 +307,7 @@
   top: 0;
   bottom: 0;
   border-radius: 3px;
-  background: var(--ink-3);
+  background: linear-gradient(90deg, #22d3ee, var(--blue) 50%, var(--ungu));
 }
 
 .day-temp {
@@ -317,7 +318,7 @@
 .warm-tips {
   padding: 32px;
   border-radius: var(--r-panel);
-  background: var(--warm-2);
+  background: linear-gradient(100deg, #7c2d12, #b93d0b);
   color: #fff;
 }
 
@@ -346,7 +347,7 @@
 }
 
 .warm-tips p {
-  color: #f6dccb;
+  color: #fff1e6;
   font-size: 14px;
 }
 

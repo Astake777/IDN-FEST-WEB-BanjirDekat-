@@ -177,19 +177,19 @@
 }
 
 .chart-bar-aman {
-  background: #2a9d55;
+  background: #16a34a;
 }
 
 .chart-bar-waspada {
-  background: #d9a00b;
+  background: #eab308;
 }
 
 .chart-bar-siaga {
-  background: #ea6a12;
+  background: #f97316;
 }
 
 .chart-bar-bahaya {
-  background: #d62828;
+  background: #dc2626;
 }
 
 .chart-x {
@@ -245,19 +245,19 @@
 }
 
 .timeline-aman {
-  --dot: #2a9d55;
+  --dot: #16a34a;
 }
 
 .timeline-waspada {
-  --dot: #d9a00b;
+  --dot: #eab308;
 }
 
 .timeline-siaga {
-  --dot: #ea6a12;
+  --dot: #f97316;
 }
 
 .timeline-bahaya {
-  --dot: #d62828;
+  --dot: #dc2626;
 }
 
 .timeline-photo {

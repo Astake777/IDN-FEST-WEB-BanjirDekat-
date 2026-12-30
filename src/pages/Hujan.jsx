@@ -23,7 +23,7 @@ import { useData } from '../lib/useData'
 import { jam } from '../lib/waktu'
 
 // Skala biru berurutan: makin tua makin lebat.
-const RAIN_COLOR = { ringan: '#7cc4ef', sedang: '#3d86e0', lebat: '#1f3f9a' }
+const RAIN_COLOR = { ringan: '#22c3e6', sedang: '#1d6fe0', lebat: '#7c3aed' }
 const BADGE_TONE = { lebat: 'bahaya', sedang: 'info', ringan: 'aman' }
 const RISIKO = { berawan: t('Rendah'), ringan: t('Rendah'), sedang: t('Sedang'), lebat: t('Tinggi') }
 const LANGKAH_WAKTU = 5

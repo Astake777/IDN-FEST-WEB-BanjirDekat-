@@ -3,7 +3,7 @@
   color: var(--on-navy);
   overflow: hidden;
   background: var(--depth);
-  padding: 72px 0 150px;
+  padding: calc(72px + var(--bawah-nav, 0px)) 0 150px;
 }
 
 .home-hero-grid {
@@ -41,9 +41,13 @@
 }
 
 .hero-map-canvas {
-  height: 400px;
-  border: 0;
-  border-radius: 12px;
+  height: 460px;
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  border-radius: 32px;
+  background: var(--surface-2);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(19, 181, 201, 0.35);
 }
 
 .hero-map-photo {
@@ -63,10 +67,6 @@
 .hero-map-card-title {
   font-weight: 600;
   font-size: 15px;
-}
-
-.home-hero .waterline path {
-  fill: var(--surface);
 }
 
 .ticker {
@@ -129,9 +129,9 @@
   flex-direction: column-reverse;
   gap: 12px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-card);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .national-item dt {
@@ -224,7 +224,7 @@
   position: relative;
   overflow: hidden;
   padding: 56px 56px 80px;
-  background: linear-gradient(120deg, var(--navy) 0%, #144a9e 100%);
+  background: linear-gradient(90deg, var(--navy), var(--blue));
 }
 
 .cta-band h2 {
@@ -234,7 +234,7 @@
 
 .cta-band p {
   margin-top: 8px;
-  color: var(--on-navy-2);
+  color: #fff;
 }
 
 .cta-kicker {
@@ -280,7 +280,8 @@
 /* masuk bertahap saat halaman dibuka */
 .home-hero-text > *,
 .page-hero-inner > * {
-  animation: rise 700ms var(--ease) both;
+  --naik: 30px;
+  animation: rise 800ms ease-out both;
 }
 
 .home-hero-text > :nth-child(2),
@@ -300,14 +301,37 @@
   animation-delay: 320ms;
 }
 
+/* Peta bercahaya toska, dengan kartu putih yang mengapung di tepi atas dan bawahnya. */
 .hero-map-frame {
   display: grid;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  background: rgba(8, 26, 51, 0.72);
-  box-shadow: var(--shadow-float);
+  justify-items: start;
+}
+
+.hero-map-frame .map-stage {
+  justify-self: stretch;
+}
+
+.hero-map-frame .map-bar,
+.hero-map-frame .map-sheet {
+  position: relative;
+  z-index: 600;
+  max-width: 80%;
+  border-radius: 16px;
+}
+
+.hero-map-frame .map-bar {
+  margin: 0 0 -24px -24px;
+}
+
+.hero-map-frame .map-sheet {
+  --apung: -8px;
+  margin: -40px 0 0 -24px;
+  animation-duration: 1.15s;
+}
+
+.hero-map-frame .map-gauge {
+  top: 24px;
+  right: -16px;
 }
 
 .float-kicker {
@@ -342,19 +366,19 @@
 }
 
 .mini-bar-aman {
-  background: #3fbf6f;
+  background: #22c55e;
 }
 
 .mini-bar-waspada {
-  background: #f0c03a;
+  background: #eab308;
 }
 
 .mini-bar-siaga {
-  background: #f2873a;
+  background: #f97316;
 }
 
 .mini-bar-bahaya {
-  background: #f05252;
+  background: #ef4444;
 }
 
 .marquee {
@@ -406,8 +430,16 @@
   text-decoration: none;
 }
 
-.national-accent {
-  color: #6fd39a;
+.national-item:nth-child(4n + 1) dd {
+  color: #22c3d6;
+}
+
+.national-item:nth-child(4n + 3) dd {
+  color: #facc15;
+}
+
+.national-item:nth-child(4n) dd {
+  color: #4ade80;
 }
 
 /* masalah */
@@ -515,12 +547,12 @@
 
 .feature-hero {
   border-color: transparent;
-  background: linear-gradient(150deg, #0f3468 0%, var(--blue) 100%);
+  background: linear-gradient(150deg, var(--blue), var(--navy) 75%);
   color: #fff;
 }
 
 .feature-hero p {
-  color: #d4e3fb;
+  color: #e6f0fd;
 }
 
 /* level */
@@ -531,7 +563,8 @@
 }
 
 .cta-kicker .live-dot {
-  background: #6fd39a;
+  background: #4ade80;
+  box-shadow: 0 0 8px 2px rgba(74, 222, 128, 0.7);
 }
 
 @media (max-width: 1080px) {
@@ -546,6 +579,14 @@
 }
 
 @media (max-width: 960px) {
+  .hero-map-frame :is(.map-bar, .map-sheet) {
+    margin-left: -12px;
+  }
+
+  .hero-map-frame .map-gauge {
+    right: -12px;
+  }
+
   .problem {
     grid-template-columns: 1fr;
   }
@@ -562,7 +603,7 @@
 
 @media (max-width: 720px) {
   .home-hero {
-    padding: 40px 0 120px;
+    padding: calc(40px + var(--bawah-nav, 0px)) 0 120px;
   }
 
   .home-hero .lead {
@@ -575,6 +616,19 @@
 
   .hero-map-canvas {
     height: 300px;
+    border-radius: 24px;
+  }
+
+  .hero-map-frame .map-bar,
+  .hero-map-frame .map-sheet {
+    justify-self: stretch;
+    max-width: none;
+    margin-inline: 8px;
+  }
+
+  /* Tidak menutupi sumber peta di sudut bawah. */
+  .hero-map-frame .map-sheet {
+    margin-top: 16px;
   }
 
   .ticker-inner {

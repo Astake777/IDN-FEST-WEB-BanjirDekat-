@@ -3,11 +3,26 @@
   color: var(--on-navy);
   overflow: hidden;
   background: var(--depth);
-  padding: 80px 0 128px;
+  padding: calc(80px + var(--bawah-nav, 0px)) 0 136px;
 }
 
 .page-hero-warm {
+  --ombak-1: #ea580c;
+  --ombak-2: #f59e0b;
   background: var(--depth-warm);
+}
+
+/* Matahari kemarau. */
+.page-hero-warm::before {
+  content: '';
+  position: absolute;
+  top: calc(28px + var(--bawah-nav, 0px));
+  right: max(24px, calc(50% - 560px));
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #fbbf24 55%, #f59e0b);
+  box-shadow: 0 0 80px 10px rgba(251, 191, 36, 0.55);
 }
 
 .page-hero h1 {
@@ -25,11 +40,11 @@
 }
 
 .page-hero-warm .lead {
-  color: #f1d9c8;
+  color: #ffeadb;
 }
 
-.page-warm .waterline path {
-  fill: var(--warm-bg);
+.page-warm .waterline {
+  --air: var(--warm-bg);
 }
 
 .page-warm {
@@ -42,10 +57,6 @@
   margin-top: -40px;
   position: relative;
   padding-bottom: 96px;
-}
-
-.page-warm .page-hero {
-  background: var(--warm);
 }
 
 .page-warm .stat-label svg,
@@ -106,7 +117,14 @@
 
 @media (max-width: 720px) {
   .page-hero {
-    padding: 56px 0 104px;
+    padding: calc(56px + var(--bawah-nav, 0px)) 0 112px;
+  }
+
+  .page-hero-warm::before {
+    top: calc(var(--bawah-nav, 0px) - 40px);
+    right: -56px;
+    width: 150px;
+    height: 150px;
   }
 
   .page-hero .lead {

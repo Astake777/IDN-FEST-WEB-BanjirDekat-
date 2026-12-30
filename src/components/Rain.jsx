@@ -9,7 +9,7 @@ export default function Rain({ lapis = 3, terang = false }) {
           key={i}
           style={{
             '--x': `${i * 230}px`,
-            '--s': `${(i % 2 ? 1.3 : 0.8) + i * 0.07}s`,
+            '--s': `${(i % 2 ? 2.6 : 1.6) + i * 0.14}s`,
             '--o': i % 2 ? 0.22 : 0.42,
           }}
         />

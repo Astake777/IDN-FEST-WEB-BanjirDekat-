@@ -233,16 +233,13 @@
     display: block;
     overflow: hidden;
     padding: 96px 64px;
-    background: var(--navy);
+    background: var(--depth);
     color: var(--on-navy);
   }
 
   .auth-panel .waterline {
+    --air: rgba(29, 111, 224, 0.45);
     height: 45%;
-  }
-
-  .auth-panel .waterline path {
-    fill: #174a86;
   }
 
   .auth-panel-isi {
@@ -288,7 +285,7 @@
   display: grid;
   gap: 20px;
   border-radius: var(--r-panel);
-  background: var(--navy);
+  background: var(--depth);
   color: var(--on-navy);
 }
 
@@ -298,8 +295,8 @@
   font-size: 14px;
 }
 
-.akun-kepala .waterline path {
-  fill: #174a86;
+.akun-kepala .waterline {
+  --air: rgba(29, 111, 224, 0.45);
 }
 
 .akun-kepala > :not(.waterline, .rain) {
@@ -382,7 +379,7 @@
 .akun-angka > div {
   padding: 12px;
   border-radius: var(--r-ctl);
-  background: #17375f;
+  background: rgba(6, 22, 48, 0.55);
 }
 
 .akun-angka dt {

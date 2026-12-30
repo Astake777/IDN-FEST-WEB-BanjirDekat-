@@ -47,7 +47,7 @@ export const STATUS = {
 export const URUTAN_STATUS = Object.keys(STATUS).reverse()
 
 // Warna di peta, lebih terang daripada warna teks status.
-export const STATUS_COLOR = { aman: '#16A34A', waspada: '#D9A00B', siaga: '#EA6A12', bahaya: '#D62828' }
+export const STATUS_COLOR = { aman: '#16A34A', waspada: '#EAB308', siaga: '#F97316', bahaya: '#DC2626' }
 
 export const JALAN = {
   bisa_dilalui: { label: t('Bisa dilewati'), status: 'aman' },

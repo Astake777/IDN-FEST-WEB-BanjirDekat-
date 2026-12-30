@@ -17,6 +17,47 @@
   color: #fff;
 }
 
+/* Di halaman berhero, bilah atas bening di atas hero lalu memekat saat digulir. */
+.nav:has(~ main :is(.home-hero, .page-hero)) {
+  --pekat: rgba(6, 22, 48, 0.88);
+  margin-bottom: -65px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: none;
+}
+
+.nav-warm:has(~ main .page-hero) {
+  --pekat: rgba(67, 20, 7, 0.9);
+}
+
+.nav:has(~ main :is(.home-hero, .page-hero))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pekat);
+  backdrop-filter: blur(10px);
+}
+
+.nav:has(~ main :is(.home-hero, .page-hero)) ~ main {
+  --bawah-nav: 65px;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav:has(~ main :is(.home-hero, .page-hero)):not(:has(.is-open))::before {
+      animation: memekat linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+  }
+}
+
+@keyframes memekat {
+  from {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
 .nav-light {
   background: var(--surface);
   color: var(--ink);
@@ -121,7 +162,7 @@
 }
 
 /* Lapisan polish: kedalaman hero, kartu, dan animasi pendukung.
-  Gradien yang dipakai hanya satu rona (biru tua -> biru), alasannya: kesan kedalaman air.
+  Gradien biru malam ke biru dan toska mengikuti desain Figma: kesan kedalaman air.
   Semua gerak mati otomatis kalau pengguna memilih "kurangi gerak" di sistemnya. */
 .nav-water :focus-visible,
 .nav-warm :focus-visible,
@@ -330,7 +371,7 @@
     margin-top: -20px;
     border: 3px solid var(--surface);
     border-radius: 50%;
-    background: #c62424;
+    background: linear-gradient(90deg, #dc2626, #f25555);
     color: #fff;
   }
 }

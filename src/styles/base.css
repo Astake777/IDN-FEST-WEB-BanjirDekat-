@@ -3,35 +3,36 @@
    Dunia: air sungai, garis permukaan air, papan informasi kelurahan.
    Motif khas: garis permukaan air (wave) dan pengukur tubuh untuk ketinggian. */
 :root {
-  --ink: #0e1b2e;
-  --ink-2: #3a4a60;
-  --ink-3: #56667b;
-  --bg: #f3f6fa;
+  --ink: #0b2545;
+  --ink-2: #334862;
+  --ink-3: #596a82;
+  --bg: #f5f8fc;
   --surface: #ffffff;
-  --surface-2: #edf1f6;
-  --line: rgba(14, 27, 46, 0.09);
-  --line-2: rgba(14, 27, 46, 0.16);
+  --surface-2: #eaf0f8;
+  --line: #e2e8f0;
+  --line-2: #cbd5e1;
 
-  --navy: #0b2343;
+  --navy: #0b2545;
   --on-navy: #ffffff;
-  --on-navy-2: #b9c8dc;
+  --on-navy-2: #c8d6e8;
 
-  --blue: #1d5fd1;
-  --blue-hover: #174fb0;
-  --blue-50: #e9f0fc;
+  --blue: #1a67d2;
+  --blue-hover: #175bb9;
+  --blue-50: #e8f1fd;
+  --teal: #13b5c9;
+  --ungu: #7c3aed;
 
   --aman: #157a3a;
-  --aman-bg: #e4f3e9;
+  --aman-bg: #dff2e6;
   --waspada: #855600;
-  --waspada-bg: #fcf1d2;
+  --waspada-bg: #fcf4db;
   --siaga: #b0450b;
-  --siaga-bg: #fdeadb;
+  --siaga-bg: #feebdf;
   --bahaya: #b31f1f;
-  --bahaya-bg: #fce5e5;
+  --bahaya-bg: #fae4e4;
 
-  --warm: #6e2f10;
-  --warm-2: #8a3d14;
-  --warm-bg: #faf6f0;
+  --warm: #4b1b0a;
+  --warm-bg: #fffbf5;
   --sun: #b9470e;
 
   --r-ctl: 10px;
@@ -47,13 +48,43 @@
 
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --container: 1200px;
-  --hl: #8cc8ff;
+  --hl: #7dd3fc;
+  --petak:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 64px);
+  /* Cahaya biru di kiri dan toska di kanan, di atas biru malam. */
   --depth:
-    radial-gradient(900px 520px at 82% -10%, rgba(64, 140, 240, 0.32), transparent 70%),
-    linear-gradient(180deg, #0b2343 0%, #0f3468 100%);
+    var(--petak),
+    radial-gradient(
+      circle min(530px, 80vw) at 10% 23%,
+      rgba(29, 111, 224, 0.55),
+      rgba(29, 111, 224, 0.48) 35%,
+      rgba(29, 111, 224, 0.22) 68%,
+      transparent
+    ),
+    radial-gradient(
+      circle min(500px, 80vw) at 85% 45%,
+      rgba(19, 181, 201, 0.35),
+      rgba(19, 181, 201, 0.3) 35%,
+      rgba(19, 181, 201, 0.14) 68%,
+      transparent
+    ),
+    radial-gradient(circle min(480px, 80vw) at 56% 98%, rgba(59, 130, 246, 0.3), transparent),
+    linear-gradient(180deg, #061630, #0b2b57);
   --depth-warm:
-    radial-gradient(900px 520px at 82% -10%, rgba(240, 140, 64, 0.28), transparent 70%),
-    linear-gradient(180deg, #5e270c 0%, #7a3511 100%);
+    var(--petak),
+    radial-gradient(
+      circle min(530px, 80vw) at 10% 23%,
+      rgba(234, 88, 12, 0.6),
+      rgba(234, 88, 12, 0.5) 35%,
+      rgba(234, 88, 12, 0.22) 68%,
+      transparent
+    ),
+    radial-gradient(circle min(500px, 80vw) at 85% 45%, rgba(234, 179, 8, 0.35), transparent),
+    linear-gradient(180deg, #431407, #5c210b);
+  /* Ujung terangnya dibatasi, supaya tulisan putih tetap terbaca. */
+  --tombol-biru: linear-gradient(90deg, #175bb9, #1d6fe0 80%, #3b8bf6 150%);
+  --tombol-merah: linear-gradient(90deg, #b91c1c, #dc2626 75%, #f25555 140%);
   --shadow-card: 0 1px 2px rgba(14, 27, 46, 0.05), 0 8px 24px rgba(14, 27, 46, 0.06);
   --shadow-peta: 0 1px 3px rgba(14, 27, 46, 0.12), 0 6px 20px rgba(14, 27, 46, 0.12);
   --shadow-float: 0 18px 44px rgba(6, 18, 38, 0.28);
@@ -283,7 +314,9 @@ button {
 }
 
 .hl {
-  color: var(--hl);
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+  background-clip: text;
+  color: transparent;
 }
 
 .section-head-center {

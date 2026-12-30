@@ -12,7 +12,7 @@ export default function AngkaBeranda({ aktif }) {
   const hujan = cuaca.data.filter((k) => k.slot.slice(0, EMPAT_SLOT).some((s) => s.hujan !== 'berawan'))
 
   const angka = [
-    { label: t('laporan dalam 24 jam terakhir'), nilai: aktif, aksen: true },
+    { label: t('laporan dalam 24 jam terakhir'), nilai: aktif },
     { label: t('laporan warga masuk'), nilai: laporan.data.total },
     { label: t('laporan dibenarkan warga'), nilai: laporan.data.terverifikasi },
     {
@@ -34,9 +34,7 @@ export default function AngkaBeranda({ aktif }) {
           {angka.map((a, i) => (
             <div key={a.label} className="national-item" data-reveal style={{ '--i': i }}>
               <dt>{a.label}</dt>
-              <dd className={a.aksen ? 'national-accent' : undefined}>
-                {a.nilai === undefined ? '-' : <CountUp value={a.nilai} />}
-              </dd>
+              <dd>{a.nilai === undefined ? '-' : <CountUp value={a.nilai} />}</dd>
             </div>
           ))}
         </dl>

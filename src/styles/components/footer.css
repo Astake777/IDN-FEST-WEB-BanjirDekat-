@@ -3,24 +3,17 @@
 .footer {
   position: relative;
   padding: 40px 0 0;
-  background: #081a33;
+  background: var(--navy);
   color: var(--on-navy-2);
   font-size: 14px;
 }
 
 .footer .footer-air {
-  top: -33px;
+  --air: var(--navy);
+  top: -44px;
   bottom: auto;
-  height: 72px; /* lebih pendek dari ini, puncak gelombangnya terpotong */
+  height: 84px; /* lebih pendek dari ini, puncak gelombangnya terpotong */
   pointer-events: none;
-}
-
-.footer .footer-air path {
-  fill: #081a33;
-}
-
-.footer .footer-air .wave-back {
-  opacity: 0.35;
 }
 
 .footer-inner {

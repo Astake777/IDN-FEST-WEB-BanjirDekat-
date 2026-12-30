@@ -108,7 +108,7 @@ export function TitikSaya({ posisi }) {
     <CircleMarker
       center={posisi}
       radius={9}
-      pathOptions={{ color: '#fff', weight: 3, fillColor: '#1d5dd3', fillOpacity: 1 }}
+      pathOptions={{ color: '#fff', weight: 3, fillColor: '#1d6fe0', fillOpacity: 1 }}
     >
       <Tooltip direction="top" offset={[0, -8]}>
         {t('Kamu di sini')}

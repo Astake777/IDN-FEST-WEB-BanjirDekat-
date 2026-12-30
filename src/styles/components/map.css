@@ -32,35 +32,35 @@
 }
 
 .gauge-water.gauge-aman {
-  fill: #7cc896;
+  fill: #73c792;
 }
 
 .gauge-water.gauge-waspada {
-  fill: #f2d37a;
+  fill: #f2d16b;
 }
 
 .gauge-water.gauge-siaga {
-  fill: #f5a76d;
+  fill: #fbab73;
 }
 
 .gauge-water.gauge-bahaya {
-  fill: #ec8a8a;
+  fill: #ea7d7d;
 }
 
 .gauge-line.gauge-aman {
-  stroke: #2a9d55;
+  stroke: #16a34a;
 }
 
 .gauge-line.gauge-waspada {
-  stroke: #d9a00b;
+  stroke: #eab308;
 }
 
 .gauge-line.gauge-siaga {
-  stroke: #ea6a12;
+  stroke: #f97316;
 }
 
 .gauge-line.gauge-bahaya {
-  stroke: #d62828;
+  stroke: #dc2626;
 }
 
 .map {
@@ -124,7 +124,31 @@
   height: 46px;
   filter: drop-shadow(0 3px 4px rgba(14, 27, 46, 0.28));
   position: relative;
-  animation: jatuh 450ms var(--ease) both;
+  /* Penanda berjatuhan satu per satu, sedikit memantul. */
+  animation:
+    jatuh 500ms cubic-bezier(0.45, 1.45, 0.8, 1) both,
+    muncul 300ms ease-out both;
+  animation-delay: calc(var(--urut, 0) * 120ms);
+}
+
+.pin:nth-child(6n + 2) {
+  --urut: 1;
+}
+
+.pin:nth-child(6n + 3) {
+  --urut: 2;
+}
+
+.pin:nth-child(6n + 4) {
+  --urut: 3;
+}
+
+.pin:nth-child(6n + 5) {
+  --urut: 4;
+}
+
+.pin:nth-child(6n) {
+  --urut: 5;
 }
 
 .pin-aman {
@@ -132,15 +156,15 @@
 }
 
 .pin-waspada {
-  color: #d9a00b;
+  color: #eab308;
 }
 
 .pin-siaga {
-  color: #ea6a12;
+  color: #f97316;
 }
 
 .pin-bahaya {
-  color: #d62828;
+  color: #dc2626;
 }
 
 .pin-ragu {
@@ -349,26 +373,30 @@
   min-height: 44px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  color: var(--ink);
   font-size: 14px;
-  transition: background-color var(--fast) var(--ease);
+  animation: apung 1s ease-in-out infinite alternate;
 }
 
 .map-bar:hover,
 .map-sheet:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--bg);
   text-decoration: none;
+}
+
+/* Kartu yang mengapung diam saat hendak ditekan. */
+:is(.map-bar, .map-sheet, .map-gauge):is(:hover, :focus-visible) {
+  animation-play-state: paused;
 }
 
 .map-bar-text {
   flex: 1;
   min-width: 0;
-  color: var(--on-navy);
 }
 
 .map-bar-text strong {
-  color: #fff;
   font-weight: 600;
 }
 
@@ -376,7 +404,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--on-navy-2);
+  color: var(--blue);
   font-size: 14px;
   white-space: nowrap;
 }
@@ -395,12 +423,16 @@
   gap: 6px;
   width: 196px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  background: rgba(8, 26, 51, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(11, 37, 69, 0.88);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(6px);
   color: #fff;
-  animation: pop 600ms var(--ease) 600ms both;
+  --apung: 10px;
+  animation:
+    pop 600ms var(--ease) 600ms both,
+    apung 1.05s ease-in-out infinite alternate;
 }
 
 .map-gauge:hover {
@@ -429,12 +461,12 @@
 }
 
 .map-sheet .muted {
-  color: var(--on-navy-2);
+  color: var(--ink-3);
   font-size: 14px;
 }
 
 .map-sheet-kicker {
-  color: var(--on-navy-2);
+  color: var(--ink-3);
   font-size: 14px;
 }
 
@@ -447,12 +479,13 @@
   position: absolute;
   left: 50%;
   top: 18px;
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border: 2px solid color-mix(in srgb, currentColor 60%, transparent);
   border-radius: 50%;
-  background: currentColor;
-  animation: ping 1.8s var(--ease) infinite;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  animation: denyut 1s ease-out infinite;
 }
 
 /* grafik & batang tumbuh saat bagiannya tampil */

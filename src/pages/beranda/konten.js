@@ -76,19 +76,19 @@ export const LANGKAH = [
   { icon: Camera, judul: t('Foto atau video, kirim'), isi: t('Laporanmu langsung tampil di peta.') },
 ]
 
-// Warna ubin ikon mengikuti arti fiturnya (lokasi = merah pin, air = biru, jalan = hijau, status = kuning).
+// Warna ubin ikon mengikuti arti fiturnya (lokasi = merah pin, air = biru, jalan = hijau, status = oranye).
 export const FITUR = [
   { icon: Map, tone: 'red', judul: t('Peta banjir'), isi: t('Lihat tempat mana saja yang sedang banjir.') },
   { icon: Droplet, tone: 'blue', judul: t('Tinggi air'), isi: t('Semata kaki, selutut, atau sepinggang.') },
   {
     icon: Camera,
-    tone: 'blue',
+    tone: 'teal',
     judul: t('Foto lokasi'),
     isi: t('Foto keadaan sebenarnya dari warga sekitar.'),
   },
   {
     icon: AlertTriangle,
-    tone: 'amber',
+    tone: 'siaga',
     judul: t('Warna tanda bahaya'),
     isi: t('Hijau aman, kuning hati-hati, oranye hindari, merah jangan lewat.'),
   },
@@ -100,7 +100,7 @@ export const FITUR = [
   },
   {
     icon: History,
-    tone: 'blue',
+    tone: 'ungu',
     judul: t('Air naik atau turun'),
     isi: t('Lihat perubahan tinggi air di satu tempat.'),
   },

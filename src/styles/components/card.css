@@ -164,19 +164,19 @@
 }
 
 .bar-aman > span {
-  background: #2a9d55;
+  background: #16a34a;
 }
 
 .bar-waspada > span {
-  background: #d9a00b;
+  background: #eab308;
 }
 
 .bar-siaga > span {
-  background: #ea6a12;
+  background: #f97316;
 }
 
 .bar-bahaya > span {
-  background: #d62828;
+  background: #dc2626;
 }
 
 .demo-note {
@@ -453,6 +453,21 @@ img:where(.photo) {
 .tile-amber {
   background: var(--waspada-bg);
   color: var(--waspada);
+}
+
+.tile-teal {
+  background: #e0f6f8;
+  color: #0e7c8b;
+}
+
+.tile-siaga {
+  background: var(--siaga-bg);
+  color: var(--siaga);
+}
+
+.tile-ungu {
+  background: #efe7fd;
+  color: var(--ungu);
 }
 
 .tile-hero {

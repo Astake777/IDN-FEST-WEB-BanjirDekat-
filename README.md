@@ -1,6 +1,6 @@
 # BanjirDekat
 
-Peta banjir dari laporan warga. Pilot di Kec. Cimanggis, Depok. Dibuat untuk IDN Fest.
+Peta banjir dari laporan warga. Laporan diterima dari Depok dan sekitarnya. Warna status dan prakiraan hujan baru tersedia untuk enam kelurahan di Kec. Cimanggis. Dibuat untuk IDN Fest.
 
 Frontend: React + Vite, Leaflet (OpenStreetMap). Backend: Supabase.
 
@@ -65,7 +65,7 @@ Pengolah video (`mediabunny`) baru diunduh saat orang memilih video, jadi tidak 
 
 ## Lokasi, alamat, dan kamera
 
-- `src/lib/alamat.js` mencari nama tempat dan nama jalan lewat [Photon](https://photon.komoot.io) (data OpenStreetMap, gratis, tanpa kunci). Yang dikirim ke sana hanya teks pencarian dan titik pin.
+- `src/lib/alamat.js` mencari nama jalan dan tempat dari data OpenStreetMap yang disimpan di `public/alamat/`, tanpa layanan luar. Datanya dipecah kecil-kecil, jadi HP hanya mengunduh yang diperlukan. Perbarui dengan `npm run alamat`.
 - `src/lib/geolokasi.js` membuka peta di sekitar pengguna kalau ia berada di Depok dan sekitarnya. Posisinya tidak disimpan.
 - Kamera di form dan lokasi HP hanya berjalan di `https` atau `localhost`.
 

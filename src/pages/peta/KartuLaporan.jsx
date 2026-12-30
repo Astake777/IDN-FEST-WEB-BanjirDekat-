@@ -15,7 +15,7 @@ export default function KartuLaporan({ laporan: r, onTampilkan }) {
           {r.alamat}
         </Link>
         <p className="muted">
-          {r.kelurahan ?? t('Luar Cimanggis')}
+          {r.kelurahan ?? t('Depok dan sekitarnya')}
           {r.status_cek === 'diragukan' && <strong className="text-waspada"> · {t('Diragukan')}</strong>}
         </p>
         <p className="report-card-meta">

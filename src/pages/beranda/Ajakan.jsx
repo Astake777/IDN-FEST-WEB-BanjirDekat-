@@ -10,9 +10,9 @@ export default function Ajakan() {
         <div className="cta-band" data-reveal>
           <div className="cta-text">
             <p className="cta-kicker">
-              <span className="live-dot" aria-hidden="true" /> {t('Dimulai dari Kec. Cimanggis, Depok')}
+              <span className="live-dot" aria-hidden="true" /> {t('Depok dan sekitarnya')}
             </p>
-            <h2>{t('Mulai dari satu kecamatan, bergerak bersama seluruh warga')}</h2>
+            <h2>{t('Satu laporanmu membantu seluruh warga')}</h2>
             <p>{t('Bergabung sebagai pelapor sukarela dan bantu tetanggamu tetap aman.')}</p>
           </div>
           <div className="cta-actions">

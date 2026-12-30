@@ -1,83 +1,75 @@
-import { useEffect, useRef, useState } from 'react'
-import { cariTempat, tempatDiTitik } from '../../lib/alamat'
+import { useRef, useState } from 'react'
+import { cariTempat, jalanDiTitik } from '../../lib/alamat'
 import { t } from '../../lib/bahasa'
 
-const JEDA = 400 // menunggu orang selesai mengetik
-const HURUF_MIN = 3
-
 // Isian alamat yang tersambung dengan pin: mengetik memunculkan daftar tempat, menandai pin mengisi nama jalannya.
-export function useAlamat(awal) {
+export function useAlamat(awal, acuan) {
   const [teks, setTeks] = useState(awal)
-  const [daftar, setDaftar] = useState(null) // null: tidak sedang mencari
+  const [daftar, setDaftar] = useState([]) // hasil ketikan
+  const [dekat, setDekat] = useState([]) // jalan di dekat pin, untuk dikonfirmasi
   const [info, setInfo] = useState('')
   const diketik = useRef(false) // tulisan warga sendiri tidak boleh ditimpa nama dari pin
-  const permintaan = useRef(null)
-  const jeda = useRef(null)
+  const urutan = useRef(0)
 
-  // Hanya permintaan terakhir yang berlaku.
-  function mulaiBaru() {
-    clearTimeout(jeda.current)
-    permintaan.current?.abort()
-    permintaan.current = new AbortController()
-    setInfo('')
-    return permintaan.current.signal
-  }
-  useEffect(
-    () => () => {
-      clearTimeout(jeda.current)
-      permintaan.current?.abort()
-    },
-    [],
-  )
-
-  function ketik(nilai) {
-    const signal = mulaiBaru()
-    setTeks(nilai)
-    diketik.current = nilai.trim() !== ''
-    if (nilai.trim().length < HURUF_MIN) return setDaftar(null)
-    jeda.current = setTimeout(async () => {
-      setInfo(t('Mencari tempat...'))
-      try {
-        const hasil = await cariTempat(nilai.trim(), signal)
-        setDaftar(hasil)
-        setInfo(hasil.length > 0 ? '' : t('Tempat tidak ditemukan. Ketuk saja tempatnya di peta.'))
-      } catch (err) {
-        if (signal.aborted) return
-        console.error(err)
-        setDaftar(null)
-        setInfo(t('Pencarian sedang terganggu. Ketuk saja tempatnya di peta.'))
-      }
-    }, JEDA)
-  }
-
-  function pilih(tempat) {
-    mulaiBaru()
-    diketik.current = false
-    setTeks(tempat.nama)
-    setDaftar(null)
-  }
-
-  async function dariPin(titik) {
-    const signal = mulaiBaru()
-    setDaftar(null)
-    if (diketik.current) return
+  // Menjalankan pencarian, dan mengabaikan jawabannya kalau sudah ada pencarian yang lebih baru.
+  async function cari(pencarian, terima, pesanGagal) {
+    const nomor = ++urutan.current
     try {
-      const tempat = await tempatDiTitik(titik, signal)
-      if (signal.aborted) return
-      setTeks(tempat?.nama ?? '')
-      if (!tempat) setInfo(t('Nama jalannya belum dikenal. Tulis sendiri, ya.'))
+      const hasil = await pencarian()
+      if (nomor === urutan.current) terima(hasil)
     } catch (err) {
-      if (signal.aborted) return
+      if (nomor !== urutan.current) return
       console.error(err)
-      setInfo(t('Nama jalan tidak bisa diambil. Tulis sendiri, ya.'))
+      setDaftar([])
+      setInfo(pesanGagal)
     }
   }
 
-  // Membatalkan pencarian yang masih jalan, supaya daftarnya tidak muncul lagi setelah ditutup.
-  function tutup() {
-    mulaiBaru()
-    setDaftar(null)
+  function ketik(nilai) {
+    setTeks(nilai)
+    diketik.current = nilai.trim() !== ''
+    cari(
+      () => cariTempat(nilai, acuan),
+      (hasil) => {
+        setDaftar(hasil ?? [])
+        setInfo(hasil?.length === 0 ? t('Tempat tidak ditemukan. Ketuk saja tempatnya di peta.') : '')
+      },
+      t('Pencarian sedang terganggu. Ketuk saja tempatnya di peta.'),
+    )
   }
 
-  return { teks, daftar, info, ketik, pilih, dariPin, tutup }
+  function pakai(nama) {
+    tutup()
+    diketik.current = false
+    setTeks(nama)
+  }
+
+  function pilih(tempat) {
+    pakai(tempat.nama)
+    setDekat([])
+  }
+
+  function dariPin(titik) {
+    tutup()
+    setDekat([])
+    cari(
+      () => jalanDiTitik(titik),
+      (hasil) => {
+        setDekat(hasil)
+        if (diketik.current) return
+        setTeks(hasil[0]?.nama ?? '')
+        if (hasil.length === 0) setInfo(t('Nama jalannya belum dikenal. Tulis sendiri, ya.'))
+      },
+      t('Nama jalan tidak bisa diambil. Tulis sendiri, ya.'),
+    )
+  }
+
+  // Nomor dinaikkan supaya pencarian yang masih jalan tidak membuka daftarnya lagi.
+  function tutup() {
+    urutan.current++
+    setDaftar([])
+    setInfo('')
+  }
+
+  return { teks, daftar, dekat, info, ketik, pilih, pilihDekat: pakai, dariPin, tutup }
 }

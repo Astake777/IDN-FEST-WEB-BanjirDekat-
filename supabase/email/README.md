@@ -2,35 +2,49 @@
 
 Berisi templat email konfirmasi pendaftaran dan cara membuat pengirimnya bernama BanjirDekat.
 
-## 1. Ganti pengirim dengan SMTP sendiri
+## 1. Kirim email lewat Resend
 
-Kerjakan ini lebih dulu. Pengirim bawaan bernama "Supabase Auth" dan hanya mau mengirim ke alamat anggota tim proyek. Proyek gratis yang dibuat sejak 3 Juni 2026 juga baru bisa mengubah templat setelah memakai SMTP sendiri.
+Kerjakan ini lebih dulu. Pengirim bawaan bernama "Supabase Auth" dan hanya mau mengirim ke anggota tim proyek. Proyek gratis yang dibuat sejak 3 Juni 2026 juga baru bisa mengubah templat setelah memakai SMTP sendiri.
 
-1. Masuk ke **Authentication > Emails > SMTP Settings**.
+Pengirimnya memakai domain **banjirdekat.site**. Tanpa domain sendiri, Resend hanya mau mengirim ke email pemilik akun Resend.
+
+### Di Resend
+
+1. Masuk ke [resend.com](https://resend.com), buka **Domains**, tekan **Add Domain**, lalu isi `banjirdekat.site`.
+2. Resend menampilkan beberapa catatan DNS. Tambahkan semuanya sebagai catatan **baru** di menu DNS tempat domain dibeli. Salin Jenis, Nama, Konten, dan Prioritas persis seperti yang tertulis di Resend.
+3. Tunggu sampai status domain di Resend **Verified**. Jangan lanjut sebelum ini.
+4. Buka **API Keys**, tekan **Create API Key**, pilih izin **Sending access**, lalu pilih domain `banjirdekat.site` saja. Salin kuncinya, karena hanya ditampilkan sekali.
+
+Catatan DNS yang sudah ada jangan dihapus atau ditimpa:
+
+- `A` untuk `@` dan `CNAME` untuk `www`: menghubungkan website ke Vercel.
+- `TXT` untuk `_dmarc` berisi `p=reject`: email palsu atas nama domain ini ditolak. Karena itu email kita juga ditolak kalau catatan Resend belum lengkap.
+- `TXT` untuk `@` berisi `v=spf1 -all`, dan `MX` untuk `@` yang kosong: domain utama tidak mengirim dan tidak menerima email. Resend memakai nama lain, biasanya `send` dan `resend._domainkey`.
+
+Akun Resend yang sudah dipakai website lain boleh dipakai. Tambahkan domain baru dan buat API key baru, supaya keduanya terpisah. Yang tetap digabung hanya jatah kirim email.
+
+### Di Supabase
+
+1. Buka **Authentication**, masuk ke **Email** di bagian **Notifications**, lalu pilih **SMTP Settings**.
 2. Aktifkan **Enable Custom SMTP**, lalu isi:
-   - **Sender email**: alamat pengirim, misalnya alamat Gmail kamu.
-   - **Sender name**: `BanjirDekat`.
-   - **Host**: `smtp.gmail.com`
-   - **Port**: `465`
-   - **Username**: alamat Gmail kamu.
-   - **Password**: App Password Gmail (bukan kata sandi akun).
+
+| Kolom        | Isi                        |
+| ------------ | -------------------------- |
+| Sender email | `noreply@banjirdekat.site` |
+| Sender name  | `BanjirDekat`              |
+| Host         | `smtp.resend.com`          |
+| Port         | `465`                      |
+| Username     | `resend`                   |
+| Password     | API key dari Resend        |
+
 3. Tekan **Save**.
+4. Coba daftar dengan email lain. Email yang terkirim atau gagal terlihat di menu **Emails** di Resend. Cek juga folder Spam, karena domainnya masih baru.
 
-### Membuat App Password Gmail (gratis)
+Paket gratis Resend mengirim paling banyak 100 email per hari dan 3.000 per bulan. Supabase juga membatasi 30 email per jam setelah SMTP dipasang. Batas itu bisa dinaikkan di **Authentication > Rate Limits**.
 
-1. Aktifkan verifikasi dua langkah di akun Google.
-2. Buka halaman App Passwords dari akun Google, buat sandi baru dengan nama `BanjirDekat`.
-3. Salin 16 karakter yang muncul, lalu tempel di kolom Password Supabase.
+### Kalau domainnya belum siap
 
-Gmail membatasi jumlah email per hari, cukup untuk tahap uji coba dan lomba.
-
-### Pilihan lain: Resend (perlu domain)
-
-Pakai Resend kalau kamu punya domain sendiri, misalnya `banjirdekat.id`:
-
-1. Verifikasi domain di Resend, lalu tambahkan catatan DNS yang diminta (SPF dan DKIM).
-2. Buat API key di Resend.
-3. Di SMTP Settings Supabase, isi host `smtp.resend.com`, port `465`, username `resend`, password dengan API key, dan sender email dari domain yang sudah diverifikasi.
+Pakai Gmail untuk sementara. Isi Host `smtp.gmail.com`, Port `465`, Username dan Sender email dengan alamat Gmail, dan Password dengan **App Password** (dibuat di akun Google setelah verifikasi dua langkah aktif, bukan kata sandi akun).
 
 ## 2. Pasang templat konfirmasi
 
@@ -46,8 +60,14 @@ Templat ini memakai `{{ .ConfirmationURL }}`. Jangan diganti dengan tautan biasa
 
 Supabase hanya mengarahkan ke alamat yang terdaftar. Di **Authentication > URL Configuration**:
 
-- **Site URL**: alamat utama aplikasi, misalnya `https://banjirdekat.example`.
-- **Redirect URLs**: tambahkan `https://banjirdekat.example/masuk` dan `http://localhost:5173/masuk` untuk pengembangan.
+- **Site URL**: `https://www.banjirdekat.site`
+- **Redirect URLs**, satu per baris:
+  - `https://www.banjirdekat.site/**`
+  - `https://banjirdekat.site/**`
+  - `https://banjir-dekat.vercel.app/**`
+  - `http://localhost:5173/**` (untuk pengembangan)
+
+Isi ini setelah `https://www.banjirdekat.site` bisa dibuka.
 
 Tanpa ini, tautan di email atau setelah login Google tidak kembali ke aplikasi.
 

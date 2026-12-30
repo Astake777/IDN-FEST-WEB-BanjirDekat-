@@ -39,9 +39,7 @@ export default function Footer({ onReport }) {
       <div className="container footer-inner">
         <div className="footer-brand">
           <Logo />
-          <p className="footer-text">
-            {t('Peta banjir dari laporan warga. Dimulai dari Kec. Cimanggis, Depok.')}
-          </p>
+          <p className="footer-text">{t('Peta banjir dari laporan warga. Untuk Depok dan sekitarnya.')}</p>
           <button type="button" className="btn btn-alert" onClick={onReport}>
             <Megaphone size={18} aria-hidden="true" /> {t('Lapor banjir')}
           </button>

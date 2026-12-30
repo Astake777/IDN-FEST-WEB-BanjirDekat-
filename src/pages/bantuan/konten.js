@@ -169,7 +169,7 @@ export const TANYA_JAWAB = [
       {
         q: t('Apakah nama tempat dan titik di peta saya dikirim ke pihak lain?'),
         a: t(
-          'Ya, ke layanan pencarian alamat Photon. Nama tempat yang kamu ketik dan posisi titik di peta dikirim untuk mencari nama jalan. Data peta berasal dari OpenStreetMap.',
+          'Tidak. Daftar jalan dan tempat disimpan di website ini, jadi yang kamu ketik dan posisi titiknya tidak dikirim ke layanan lain. Daftarnya berasal dari OpenStreetMap.',
         ),
       },
       {

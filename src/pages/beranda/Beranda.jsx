@@ -3,7 +3,7 @@ import { layak } from '../../lib/hitung'
 import { muatLaporanAktif } from '../../lib/laporan'
 import { useData } from '../../lib/useData'
 import Ajakan from './Ajakan'
-import AngkaCimanggis from './AngkaCimanggis'
+import AngkaBeranda from './AngkaBeranda'
 import CaraLapor from './CaraLapor'
 import Fitur from './Fitur'
 import Hero from './Hero'
@@ -21,7 +21,7 @@ export default function Beranda() {
       <Hero status={status} laporan={laporan} onLapor={openReport} />
       {laporan.length > 0 && <LaporanTerbaru laporan={laporan} />}
       <Kebutuhan onLapor={openReport} />
-      <AngkaCimanggis />
+      <AngkaBeranda aktif={status === 'ready' ? data.length : undefined} />
       <CaraLapor onLapor={openReport} />
       <Fitur />
       <TinggiAir />

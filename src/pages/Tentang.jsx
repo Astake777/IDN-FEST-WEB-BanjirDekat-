@@ -58,7 +58,7 @@ export default function Tentang() {
       <PageHero
         title={t('Dari warga, untuk warga')}
         lead={t(
-          'BanjirDekat adalah peta informasi banjir berbasis laporan masyarakat. Dimulai dari satu kecamatan, untuk lingkungan yang lebih siap.',
+          'BanjirDekat adalah peta informasi banjir berbasis laporan masyarakat. Dibuat supaya lingkungan lebih siap saat hujan deras.',
         )}
       />
       <div className="container page-body">
@@ -86,7 +86,7 @@ export default function Tentang() {
               <dd className="tabular">{jumlah.terverifikasi ?? '-'}</dd>
             </div>
             <div>
-              <dt>{t('kelurahan di Kec. Cimanggis')}</dt>
+              <dt>{t('kelurahan dengan prakiraan hujan BMKG')}</dt>
               <dd className="tabular">6</dd>
             </div>
           </dl>

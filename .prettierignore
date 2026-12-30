@@ -1,6 +1,10 @@
 dist
 package-lock.json
 src/assets
+public/alamat
 supabase/*.sql
 .*/
 !.github/
+[INFO] Recording command outcome: cd
+
+[OK] Command outcome recorded

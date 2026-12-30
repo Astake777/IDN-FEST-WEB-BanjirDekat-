@@ -73,7 +73,7 @@ export default function Riwayat() {
     <>
       <PageHero
         air="naik"
-        title={t('Riwayat banjir Kec. Cimanggis')}
+        title={t('Riwayat banjir')}
         lead={t(
           'Semua kejadian banjir yang pernah dilaporkan warga. Bisa disaring, dibandingkan, dan diunduh.',
         )}

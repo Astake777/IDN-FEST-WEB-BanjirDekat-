@@ -20,7 +20,7 @@ export default function LaporanPopup({ r }) {
         <p className="popup-meta">
           {t('Dilaporkan {waktu} · {tempat}', {
             waktu: lalu(r.waktu),
-            tempat: r.kelurahan ?? t('Luar Cimanggis'),
+            tempat: r.kelurahan ?? t('Depok dan sekitarnya'),
           })}
         </p>
         <dl className="popup-facts">

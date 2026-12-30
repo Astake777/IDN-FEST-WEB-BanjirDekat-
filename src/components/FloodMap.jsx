@@ -27,7 +27,7 @@ export function BaseMap({
   interactive = true,
   className = '',
   children,
-  label = t('Peta Kec. Cimanggis'),
+  label = t('Peta banjir'),
 }) {
   return (
     <div className={`map ${className}`} aria-label={label} role="region">

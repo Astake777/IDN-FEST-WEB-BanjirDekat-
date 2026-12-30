@@ -92,8 +92,8 @@ export default function Peta() {
         <div className="peta-side-head">
           <h1>{t('Keadaan sekarang')}</h1>
           <p className="muted">
-            {siap ? t('{n} laporan dalam 24 jam', { n: data.length }) : t('Kondisi belum diketahui')} · Kec.
-            Cimanggis
+            {siap ? t('{n} laporan dalam 24 jam', { n: data.length }) : t('Kondisi belum diketahui')} ·{' '}
+            {t('Depok dan sekitarnya')}
           </p>
         </div>
 

@@ -26,8 +26,8 @@ export default {
   // Footer
   Produk: 'Product',
   Informasi: 'Information',
-  'Peta banjir dari laporan warga. Dimulai dari Kec. Cimanggis, Depok.':
-    'Flood map built from residents’ reports. Starting in Kec. Cimanggis, Depok.',
+  'Peta banjir dari laporan warga. Untuk Depok dan sekitarnya.':
+    'Flood map built from residents’ reports. For Depok and nearby areas.',
   'Riwayat kejadian': 'Incident history',
   'Daftar jadi pelapor': 'Sign up as a reporter',
   'Hujan sekarang': 'Rain now',
@@ -82,11 +82,8 @@ export default {
   'Panggilan darurat': 'Emergency call',
   'Pemadam kebakaran': 'Fire department',
   'Air {range} · {waktu}': 'Water {range} · {waktu}',
-  'Dimulai dari Kec. Cimanggis, Depok': 'Starting in Kec. Cimanggis, Depok',
-  'Kec. Cimanggis, Depok': 'Kec. Cimanggis, Depok',
-  'Pratinjau peta banjir Kec. Cimanggis': 'Preview of the flood map for Kec. Cimanggis',
-  'Luar Cimanggis': 'Outside Cimanggis',
-  'luar Cimanggis': 'outside Cimanggis',
+  'Depok dan sekitarnya': 'Depok and nearby areas',
+  'Pratinjau peta banjir': 'Flood map preview',
   // Beranda
   '{n} laporan aktif': 'Active reports: {n}',
   '{n} laporan terakhir di {kel}': 'Latest reports in {kel}: {n}',
@@ -105,10 +102,11 @@ export default {
   Terparah: 'Worst',
   'Belum ada laporan banjir dalam 24 jam terakhir.': 'No flood reports in the last 24 hours.',
   'Laporan terbaru': 'Latest reports',
-  'Kec. Cimanggis dalam angka': 'Cimanggis district in numbers',
+  'BanjirDekat dalam angka': 'BanjirDekat in numbers',
+  'laporan dalam 24 jam terakhir': 'reports in the last 24 hours',
   'Sumber: laporan warga dan prakiraan BMKG': 'Source: resident reports and BMKG forecast',
-  'dari {n} kelurahan diprakirakan hujan dalam 12 jam': 'of {n} subdistricts expect rain within 12 hours',
-  'kecamatan untuk permulaan': 'district to start with',
+  'dari {n} kelurahan di Cimanggis diprakirakan hujan dalam 12 jam':
+    'of {n} Cimanggis subdistricts expect rain within 12 hours',
   'Cara kerja': 'How it works',
   'Cara melapor: empat langkah mudah': 'How to report: four easy steps',
   'Langkah {n}: ': 'Step {n}: ',
@@ -164,8 +162,7 @@ export default {
     'Anyone can report and confirm a neighbor’s report.',
   'Tidak perlu mengukur, cukup lihat badan': 'No need to measure, just look at the body',
   'Bandingkan tinggi air dengan badan orang dewasa.': 'Compare the water level with an adult’s body.',
-  'Mulai dari satu kecamatan, bergerak bersama seluruh warga':
-    'Starting from one district, moving together with all residents',
+  'Satu laporanmu membantu seluruh warga': 'One report from you helps everyone',
   'Bergabung sebagai pelapor sukarela dan bantu tetanggamu tetap aman.':
     'Join as a volunteer reporter and help your neighbors stay safe.',
   Sekarang: 'Now',

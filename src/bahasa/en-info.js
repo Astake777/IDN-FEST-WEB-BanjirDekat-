@@ -110,7 +110,7 @@ export default {
   Okt: 'Oct',
   Nov: 'Nov',
   Des: 'Dec',
-  'Riwayat banjir Kec. Cimanggis': 'Flood history, Cimanggis District',
+  'Riwayat banjir': 'Flood history',
   'Semua kejadian banjir yang pernah dilaporkan warga. Bisa disaring, dibandingkan, dan diunduh.':
     'All flood events residents have reported. You can filter, compare, and download them.',
   'Cari lokasi atau jalan': 'Search location or street',
@@ -213,8 +213,8 @@ export default {
   'Karang Taruna': 'Karang Taruna',
   'Relawan Siaga Bencana': 'Disaster Alert Volunteers',
   'Dari warga, untuk warga': 'By residents, for residents',
-  'BanjirDekat adalah peta informasi banjir berbasis laporan masyarakat. Dimulai dari satu kecamatan, untuk lingkungan yang lebih siap.':
-    'BanjirDekat is a flood information map built from community reports. It starts with one district, to help neighborhoods get better prepared.',
+  'BanjirDekat adalah peta informasi banjir berbasis laporan masyarakat. Dibuat supaya lingkungan lebih siap saat hujan deras.':
+    'BanjirDekat is a flood information map built from community reports. It helps neighborhoods prepare for heavy rain.',
   'Misi kami': 'Our mission',
   'Membuat informasi banjir mudah, cepat, dan bisa dipercaya, langsung dari orang yang paling dekat dengan lokasinya':
     'Make flood information easy, fast, and trustworthy, straight from the people closest to the place',
@@ -222,7 +222,7 @@ export default {
     'During a flood, residents need to know which places are underwater, how the roads are, and which areas are still safe. That information is often scattered across chat groups and hard to confirm. BanjirDekat organizes it into structured reports on one map.',
   'laporan warga masuk': 'resident reports received',
   'laporan dibenarkan warga': 'reports confirmed by residents',
-  'kelurahan di Kec. Cimanggis': 'kelurahan in Cimanggis District',
+  'kelurahan dengan prakiraan hujan BMKG': 'kelurahan with BMKG rain forecasts',
   'Nilai kami': 'Our values',
   'Cepat, terstruktur, terpercaya': 'Fast, structured, trustworthy',
   'Verifikasi data': 'Data verification',
@@ -318,8 +318,8 @@ export default {
     'Your report content, a random session number, and a random code from your internet network. That code is used to prevent fake reports. We do not store your real network address in the report data.',
   'Apakah nama tempat dan titik di peta saya dikirim ke pihak lain?':
     'Are the place name and my pin on the map sent to others?',
-  'Ya, ke layanan pencarian alamat Photon. Nama tempat yang kamu ketik dan posisi titik di peta dikirim untuk mencari nama jalan. Data peta berasal dari OpenStreetMap.':
-    'Yes, to the Photon address search service. The place name you type and the pin position on the map are sent to find the street name. The map data comes from OpenStreetMap.',
+  'Tidak. Daftar jalan dan tempat disimpan di website ini, jadi yang kamu ketik dan posisi titiknya tidak dikirim ke layanan lain. Daftarnya berasal dari OpenStreetMap.':
+    'No. The list of streets and places is stored on this website, so what you type and the pin position are not sent to another service. The list comes from OpenStreetMap.',
   'Apakah foto dan video saya aman?': 'Are my photos and videos safe?',
   'Lokasi GPS yang tersimpan di dalam file dihapus sebelum dikirim. Foto, video, dan suaranya bisa dilihat dan didengar siapa saja, dan foto dikirim ke layanan pendeteksi gambar AI. Hindari merekam wajah, pelat kendaraan, atau menyebut nama orang.':
     "GPS location saved inside the file is removed before sending. Photos, videos, and their sound can be seen and heard by anyone, and photos are sent to an AI image detection service. Avoid recording faces, vehicle plates, or saying people's names.",

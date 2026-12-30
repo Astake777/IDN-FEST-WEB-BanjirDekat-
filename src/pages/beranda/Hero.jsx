@@ -36,7 +36,7 @@ export default function Hero({ status, laporan, onLapor }) {
               {status === 'loading' && t('Memuat laporan')}
               {status === 'error' && t('Laporan gagal dimuat')}
               {status === 'ready' && <CountUp value={t('{n} laporan aktif', { n: laporan.length })} />} ·{' '}
-              {t('Kec. Cimanggis, Depok')}
+              {t('Depok dan sekitarnya')}
             </span>
           </p>
           <h1>
@@ -106,7 +106,7 @@ export default function Hero({ status, laporan, onLapor }) {
                   <span className="float-kicker">
                     {t('{n} laporan terakhir di {kel}', {
                       n: diKelurahan.length,
-                      kel: parah.kelurahan ?? t('luar Cimanggis'),
+                      kel: parah.kelurahan ?? t('Depok dan sekitarnya'),
                     })}
                   </span>
                 </Link>
@@ -125,7 +125,7 @@ export default function Hero({ status, laporan, onLapor }) {
                   </span>
                   <span className="hero-map-card-title">{baru.alamat}</span>
                   <span className="muted">
-                    {baru.kelurahan ?? t('Luar Cimanggis')} · {LEVELS[baru.ketinggian].range}
+                    {baru.kelurahan ?? t('Depok dan sekitarnya')} · {LEVELS[baru.ketinggian].range}
                   </span>
                 </span>
                 <Badge status={LEVELS[baru.ketinggian].status} />

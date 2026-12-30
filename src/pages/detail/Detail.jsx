@@ -77,7 +77,7 @@ function Lokasi({ laporan: r, sekitar }) {
   const totalKonfirmasi = sekitar.reduce((s, l) => s + l.konfirmasi, 0)
   const foto = sekitar.flatMap((l) => l.foto).slice(1, 3)
   const berVideo = acuan.find((l) => l.video)
-  const kelurahan = r.kelurahan ?? t('Luar Cimanggis')
+  const wilayah = r.kelurahan ? [r.kelurahan, 'Kec. Cimanggis', 'Kota Depok'] : [t('Depok dan sekitarnya')]
 
   return (
     <>
@@ -86,9 +86,7 @@ function Lokasi({ laporan: r, sekitar }) {
           <ChevronLeft size={16} aria-hidden="true" /> {t('Kembali ke peta')}
         </Link>
         <span aria-hidden="true">/</span>
-        <span>Kec. Cimanggis</span>
-        <span aria-hidden="true">/</span>
-        <span>{kelurahan}</span>
+        <span>{wilayah[0]}</span>
       </nav>
 
       <header className="detail-head">
@@ -98,7 +96,7 @@ function Lokasi({ laporan: r, sekitar }) {
             <Badge status={level.status} />
           </div>
           <p className="muted detail-addr">
-            <MapPin size={16} aria-hidden="true" /> {r.alamat}, {kelurahan}, Kec. Cimanggis, Kota Depok
+            <MapPin size={16} aria-hidden="true" /> {[r.alamat, ...wilayah].join(', ')}
           </p>
         </div>
         <div className="detail-actions">

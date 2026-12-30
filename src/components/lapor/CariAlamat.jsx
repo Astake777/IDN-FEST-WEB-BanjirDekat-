@@ -4,7 +4,7 @@ import { t } from '../../lib/bahasa'
 
 export default function CariAlamat({ alamat, onPilih, salah }) {
   const { teks, daftar, info, ketik, tutup } = alamat
-  const terbuka = daftar?.length > 0
+  const terbuka = daftar.length > 0
 
   // Enter memilih hasil teratas. Esc hanya menutup daftar, bukan form lapornya.
   function tombol(e) {
@@ -30,24 +30,19 @@ export default function CariAlamat({ alamat, onPilih, salah }) {
         aria-describedby="info-alamat"
       />
       {terbuka && (
-        <div className="cari-kotak">
-          <ul className="cari-hasil" aria-label={t('Tempat yang cocok')}>
-            {daftar.map((p) => (
-              <li key={p.id}>
-                <button type="button" onClick={() => onPilih(p)}>
-                  <MapPin size={20} aria-hidden="true" />
-                  <span>
-                    <strong>{p.nama}</strong>
-                    {p.ket && <small>{p.ket}</small>}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button type="button" className="btn btn-quiet cari-tutup" onClick={tutup}>
-            {t('Tutup')}
-          </button>
-        </div>
+        <ul className="cari-hasil" aria-label={t('Tempat yang cocok')}>
+          {daftar.map((p) => (
+            <li key={p.id}>
+              <button type="button" onClick={() => onPilih(p)}>
+                <MapPin size={20} aria-hidden="true" />
+                <span>
+                  <strong>{p.nama}</strong>
+                  {p.ket && <small>{p.ket}</small>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
       <p id="info-alamat" className="hint" role="status">
         {terbuka ? t('Pilih tempat yang dimaksud.') : info}

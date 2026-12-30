@@ -3,12 +3,7 @@ import { t } from '../../lib/bahasa'
 
 export default function PetaBeranda({ zones, reports, liveId }) {
   return (
-    <BaseMap
-      interactive={false}
-      zoom={14}
-      className="hero-map-canvas"
-      label={t('Pratinjau peta banjir Kec. Cimanggis')}
-    >
+    <BaseMap interactive={false} zoom={14} className="hero-map-canvas" label={t('Pratinjau peta banjir')}>
       <ZoneLayer zones={zones} />
       <ReportMarkers reports={reports} liveId={liveId} />
     </BaseMap>

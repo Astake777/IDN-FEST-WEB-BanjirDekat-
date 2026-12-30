@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
-import { Marker, useMap } from 'react-leaflet'
+import { Marker, Tooltip, useMap } from 'react-leaflet'
 import { CheckCircle2, LocateFixed } from 'lucide-react'
 import { BaseMap, ClickToPick, FlyTo } from '../FloodMap'
-import { LEVELS } from '../../data/konstanta'
+import { CENTER, LEVELS } from '../../data/konstanta'
 import { useGeolokasi } from '../../lib/geolokasi'
 import { t } from '../../lib/bahasa'
+import { reduceMotion } from '../../lib/gerak'
 import { pinIcon } from '../../lib/pin'
 import CariAlamat from './CariAlamat'
+import JalanDekat from './JalanDekat'
 import PesanSalah from './PesanSalah'
 import { useAlamat } from './useAlamat'
 
@@ -29,7 +31,7 @@ function FixSize() {
 }
 
 export default function LangkahLokasi({ hidden, awal, lokasi, onLokasi, ketinggian, salah }) {
-  const alamat = useAlamat(awal.alamat)
+  const alamat = useAlamat(awal.alamat, lokasi ?? CENTER)
   const geo = useGeolokasi(PESAN_GEO, tandai)
 
   function tandai(titik) {
@@ -49,10 +51,9 @@ export default function LangkahLokasi({ hidden, awal, lokasi, onLokasi, ketinggi
     onLokasi(tempat.lokasi)
     document.activeElement?.blur()
     setTimeout(() => {
-      const reduksi = matchMedia('(prefers-reduced-motion: reduce)').matches
       document
         .querySelector('.map-picker')
-        ?.scrollIntoView({ block: 'nearest', behavior: reduksi ? 'auto' : 'smooth' })
+        ?.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' })
     }, 0)
   }
 
@@ -71,7 +72,15 @@ export default function LangkahLokasi({ hidden, awal, lokasi, onLokasi, ketinggi
         <FixSize />
         <ClickToPick onPick={pilihDiPeta} />
         <FlyTo target={lokasi === awal.lokasi ? null : lokasi} zoom={16} />
-        {lokasi && <Marker position={lokasi} icon={pinIcon(LEVELS[ketinggian]?.status ?? 'siaga')} />}
+        {lokasi && (
+          <Marker position={lokasi} icon={pinIcon(LEVELS[ketinggian]?.status ?? 'siaga')}>
+            {alamat.teks && (
+              <Tooltip permanent direction="top" offset={[0, -36]}>
+                {alamat.teks}
+              </Tooltip>
+            )}
+          </Marker>
+        )}
       </BaseMap>
       <p className="lapor-info" aria-live="polite">
         {geo.info ||
@@ -85,6 +94,7 @@ export default function LangkahLokasi({ hidden, awal, lokasi, onLokasi, ketinggi
           ))}
       </p>
       <PesanSalah>{salah.lokasi}</PesanSalah>
+      <JalanDekat daftar={alamat.dekat} terpilih={alamat.teks} onPilih={alamat.pilihDekat} />
       <div className="field">
         <label htmlFor="detail">{t('Detail tempat (boleh dilewati)')}</label>
         <input

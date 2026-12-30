@@ -232,7 +232,7 @@ Format, lint, tes, dan build dijalankan otomatis oleh GitHub Actions setiap ada 
 
 ## Tim
 
-**Allah Bersama Zastak**, SMK Raden Umar Said
+**Allah Bersama Zastake**, SMK Raden Umar Said
 
 - Athallah Bayanaka Montazar
 - Jauza Syalia Ghaisani

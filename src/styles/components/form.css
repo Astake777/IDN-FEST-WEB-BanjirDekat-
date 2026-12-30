@@ -315,9 +315,11 @@ textarea::placeholder {
   text-align: center;
 }
 
-.choice-besar .gauge {
-  width: 72px;
-  height: 108px;
+.gambar-tinggi {
+  width: 92px;
+  height: 124px;
+  /* Latar putih gambar ikut warna kartu saat dipilih. */
+  mix-blend-mode: multiply;
 }
 
 .choice-jalan {

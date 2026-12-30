@@ -1,7 +1,12 @@
-import { Gauge } from '../Gauge'
+import genangan from '../../assets/ketinggian/genangan.webp'
+import semataKaki from '../../assets/ketinggian/semata_kaki.webp'
+import selutut from '../../assets/ketinggian/selutut.webp'
+import sepinggang from '../../assets/ketinggian/sepinggang.webp'
 import { LEVELS } from '../../data/konstanta'
 import PesanSalah from './PesanSalah'
 import { t } from '../../lib/bahasa'
+
+const GAMBAR = { genangan, semata_kaki: semataKaki, selutut, sepinggang }
 
 export default function LangkahKetinggian({ hidden, nilai, onPilih, salah }) {
   return (
@@ -17,7 +22,7 @@ export default function LangkahKetinggian({ hidden, nilai, onPilih, salah }) {
               checked={nilai === key}
               onChange={() => onPilih(key)}
             />
-            <Gauge fill={l.fill} status={l.status} />
+            <img className="gambar-tinggi" src={GAMBAR[key]} alt="" width="163" height="220" />
             <span>
               <strong>{l.label.replace(' +', ` ${t('atau lebih')}`)}</strong>
               <small>{l.range}</small>

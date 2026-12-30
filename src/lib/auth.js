@@ -117,17 +117,53 @@ export async function googleAktif() {
   }
 }
 
-// Mengalihkan ke Google. Balasan berupa error hanya kalau gagal sebelum halaman berpindah.
-export async function masukGoogle(kembali) {
-  simpanKembali(kembali)
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: `${window.location.origin}/masuk` },
-  })
-  return error
+// Client ID memang publik, terlihat di alamat login Google. Yang rahasia (client secret) hanya ada di Supabase.
+const GOOGLE_CLIENT_ID = '107449554321-9biorq30d1hs1onvj89mumo459vtcm92.apps.googleusercontent.com'
+const KUNCI_NONCE = 'banjirdekat-nonce'
+
+async function sha256(teks) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks))
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-// Supabase menaruh error OAuth di query atau hash. Dibersihkan dari alamat supaya pesan tidak muncul lagi.
+// Mengalihkan ke Google, yang kembali langsung ke /masuk. Tidak lewat alamat Supabase, supaya halaman Google
+// menampilkan domain kita. Nonce memastikan token yang kembali berasal dari permintaan di browser ini.
+export async function masukGoogle(kembali) {
+  simpanKembali(kembali)
+  try {
+    const nonce = crypto.randomUUID()
+    sessionStorage.setItem(KUNCI_NONCE, nonce)
+    const query = new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      redirect_uri: `${window.location.origin}/masuk`,
+      response_type: 'id_token',
+      scope: 'openid email profile',
+      nonce: await sha256(nonce),
+      prompt: 'select_account',
+    })
+    window.location.assign(`https://accounts.google.com/o/oauth2/v2/auth?${query}`)
+    return null
+  } catch (err) {
+    console.error(err)
+    return { code: 'google_gagal' }
+  }
+}
+
+export const kembaliDariGoogle = () => new URLSearchParams(window.location.hash.slice(1)).has('id_token')
+
+// Menukar token dari Google dengan sesi Supabase. Token langsung dihapus dari alamat dan hanya dipakai sekali.
+export async function selesaikanGoogle() {
+  const token = new URLSearchParams(window.location.hash.slice(1)).get('id_token')
+  window.history.replaceState(null, '', window.location.pathname)
+  const nonce = sessionStorage.getItem(KUNCI_NONCE)
+  sessionStorage.removeItem(KUNCI_NONCE)
+  if (!nonce) return { code: 'google_gagal' }
+  const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token, nonce })
+  if (error) console.error(error)
+  return error && { code: 'google_gagal' }
+}
+
+// Google dan Supabase menaruh error di query atau hash. Dibersihkan dari alamat supaya pesan tidak muncul lagi.
 const KUNCI_ERROR = ['error', 'error_code', 'error_description']
 export const adaErrorOAuth = () =>
   [

@@ -9,9 +9,11 @@ import {
   bersihkanErrorOAuth,
   googleAktif,
   hapusKembali,
+  kembaliDariGoogle,
   masukGoogle,
   pathAman,
   pesanError,
+  selesaikanGoogle,
   useAkun,
 } from '../../lib/auth'
 import { supabase } from '../../lib/supabase'
@@ -48,12 +50,18 @@ function MasukForm({ daftar, kembali, state, openReport }) {
       ? { teks: pesanError({ code: 'google_gagal' }), galat: true }
       : { teks: '', galat: false },
   )
-  const [sibuk, setSibuk] = useState(false)
+  const [sibuk, setSibuk] = useState(kembaliDariGoogle)
   const [lihatSandi, setLihatSandi] = useState(false)
 
   // Alamat dibersihkan setelah pesannya dibaca, supaya tidak muncul lagi saat dimuat ulang.
   useEffect(() => {
     bersihkanErrorOAuth()
+    if (!kembaliDariGoogle()) return
+    selesaikanGoogle().then((error) => {
+      if (!error) return
+      setMsg({ teks: pesanError(error), galat: true })
+      setSibuk(false)
+    })
   }, [])
 
   async function loginGoogle() {

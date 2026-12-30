@@ -74,7 +74,7 @@ Tanpa ini, tautan di email atau setelah login Google tidak kembali ke aplikasi.
 ## 4. Login Google (opsional)
 
 1. Di Google Cloud Console, buat **OAuth client ID** tipe **Web application**.
-2. Di **Authorized redirect URIs**, isi `https://<ref-proyek>.supabase.co/auth/v1/callback`.
+2. Di **Authorized redirect URIs**, isi `https://www.banjirdekat.site/masuk`, `https://banjir-dekat.vercel.app/masuk`, dan `http://localhost:5173/masuk`. Google kembali langsung ke website, jadi yang tampil di halaman Google adalah domain kita. Kalau Client ID-nya diganti, ubah juga `GOOGLE_CLIENT_ID` di `src/lib/auth.js`.
 3. Salin Client ID dan Client Secret ke Supabase, di **Authentication > Sign In / Providers > Google**, lalu aktifkan.
 4. Pastikan alamat `/masuk` di langkah URL Configuration sudah terdaftar.
 
